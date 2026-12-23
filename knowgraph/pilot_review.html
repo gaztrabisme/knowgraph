@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%script%%'; style-src 'sha256-%%style%%'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Study Partner · Đọc và đối chiếu</title>
+<style>
+:root{color-scheme:light;--ink:#1a322f;--teal:#155a50;--soft:#e5eee9;--paper:#fffefb;--hair:#dbded6;--muted:#526661;--amber:#91481b}
+*{box-sizing:border-box}
+body{background:#f6f5f0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+button{background:transparent;color:inherit;font:inherit;border:1px solid transparent;border-radius:9px;padding:.52em .8em;font-size:.91rem;cursor:pointer;font-weight:550}
+button:hover:enabled{background:#edf2ee;border-color:#85a89c}
+button:focus-visible,summary:focus-visible{outline:3px solid #bf7a3f;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button.filled{background:var(--teal);color:white}
+button.filled:hover:enabled{background:#0e423c}
+[hidden]{display:none!important}
+header{background:var(--paper);border-bottom:1px solid var(--hair)}
+nav,main{max-width:1140px;margin:auto;padding:0 30px}
+nav,.row,.brand,.actions{display:flex;align-items:center;gap:8px}
+nav{min-height:74px}
+.brand{font:600 1.35rem Georgia,serif;letter-spacing:-.6px;gap:12px;margin-right:auto}
+svg{width:32px;height:32px;color:var(--teal)}
+#language,.outlined{border-color:var(--hair)}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:42px;padding-top:35px;padding-bottom:45px}
+aside{position:sticky;top:24px}
+.kicker{font-size:.73rem;letter-spacing:1.4px;font-weight:700;color:var(--teal);text-transform:uppercase}
+h1{font:500 1.7rem/1.3 Georgia,serif;margin:6px 0 15px;letter-spacing:-.4px}
+small,aside p,.caption{font-size:.84rem;line-height:1.55;color:var(--muted)}
+.row{justify-content:space-between}
+progress{width:100%;height:8px;accent-color:var(--teal);border:none;display:block;margin:7px 0 19px;border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:#daddd4}
+progress::-webkit-progress-value{background:var(--teal)}
+#cases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:17px}
+#cases button{padding:0;height:38px;font-variant-numeric:tabular-nums;border-color:var(--hair);background:var(--paper)}
+#cases .done{color:var(--teal);background:#daebe4;border-color:#bbd7ce}
+#cases .marked,.flagged{color:var(--amber);background:#fff0d9}
+#cases [aria-current=true]{background:var(--ink);color:white;border-color:var(--ink)}
+aside p{border-top:1px solid var(--hair);padding-top:15px;margin:16px 0}
+#reviewFlags{font-size:.84rem;padding:4px 0;color:var(--amber)}
+article{min-width:0}
+#question{font:500 1.65rem/1.45 Georgia,serif;margin:8px 0 18px;overflow-wrap:anywhere}
+.panel{background:var(--paper);border:1px solid var(--hair);border-radius:17px;box-shadow:0 3px 12px #17312805;overflow:hidden}
+.panel>.row{border-bottom:1px solid #e7e8e1;padding:11px 22px}
+.badge{display:inline-block;color:var(--teal);font-weight:600;font-size:.78rem;background:var(--soft);border-radius:6px;padding:5px 9px}
+#quote{font:1.16rem/1.8 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;white-space:pre-wrap;margin:0;padding:22px 26px 18px;max-height:max(240px,35dvh);overflow-y:auto;scrollbar-width:thin}
+#scroll{display:block;text-align:center;padding:5px 4px;background:#f3f7f4;color:#255548;font-size:.8rem}
+#scroll:not([hidden])+details{padding-top:7px}
+#quote:lang(zh-Hans){font-size:1.25rem;line-height:1.95;letter-spacing:.04em}
+details{padding:0 26px 16px;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+summary{cursor:pointer}
+.gradebox{padding:17px 22px 20px;background:#fafbf8;border-top:1px solid var(--hair)}
+#grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+#grades button{background:var(--paper);border-color:var(--hair);padding:12px;text-align:left;font-size:.93rem}
+#grades button:hover{border-color:var(--teal);background:#f2f8f4}
+#grades [aria-pressed=true]{background:var(--teal);color:white}
+#grades b{display:block;font-size:1.16rem;margin-bottom:2px;font-variant-numeric:tabular-nums}
+#grades span{font-size:.76rem;font-weight:400;display:block;line-height:1.35;margin-top:4px}
+.actions{margin-top:15px}
+.actions .right{margin-left:auto}
+#notice{min-height:1.6rem;margin:12px 0 0;font-size:.86rem;color:var(--teal)}
+#end{padding:30px}
+#end h2{font:1.6rem Georgia,serif}
+#end p{line-height:1.6}
+#flag span{font-size:1.1em}
+@media(max-width:850px){
+main{display:block;padding-top:21px}
+aside{position:static}
+aside .kicker,aside p,h1{display:none}
+#cases{display:flex;overflow:auto;padding:3px;margin:0 0 12px;scrollbar-width:thin}
+#cases button{min-width:37px}
+progress{margin:6px 0 9px}
+#reviewFlags{margin:0 0 8px}
+}
+@media(max-width:600px){
+nav,main{padding-left:14px;padding-right:14px}
+nav{min-height:60px;gap:4px}
+.brand{font-size:1.04rem;gap:6px}
+svg{width:22px;height:26px}
+button{font-size:.84rem;min-height:39px;padding:.46em .61em}
+main{padding-top:14px}
+#question{font-size:1.19rem;line-height:1.5;margin:5px 0 12px}
+#quote{font-size:1.07rem;line-height:1.65;padding:12px 16px 10px;max-height:max(180px,25dvh)}
+.panel>.row{padding:7px 13px}
+details{padding:0 16px 12px}
+.gradebox{padding:12px}
+#grades{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+#grades button{padding:8px;font-size:.87rem}
+#grades b{display:inline;font-size:1rem;margin-right:6px}
+.actions{gap:3px}
+#shortcut{display:none}
+}
+<!--vi-->
+#language{display:none}
+.reading{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:#e7eee9;color:#254e46;font-size:.87rem;margin-bottom:18px}
+.reading strong{flex-shrink:0}
+#originalQuestion{padding:0 0 17px}
+#originalQuestion div,#originalText{white-space:pre-wrap;font-size:1.03rem;line-height:1.85;color:var(--ink);padding:9px 0;font-family:Georgia,serif}
+#originalQuestion div:lang(zh-Hans),#originalText:lang(zh-Hans){font-size:1.12rem;letter-spacing:.035em}
+#question{line-height:1.5;margin-bottom:12px}
+#quote{font-size:1.16rem;line-height:1.78}
+#source summary,#originalQuestion summary{color:var(--teal);font-weight:550}
+#reference{padding-top:6px}
+#originalText{border-bottom:1px solid var(--hair)}
+@media(max-width:600px){
+.reading{display:block;font-size:.79rem;padding:7px 10px;line-height:1.45;margin-bottom:12px}
+.reading strong{display:block}
+#quote{font-size:1.07rem;line-height:1.68}
+#originalQuestion{font-size:.81rem;padding-bottom:10px}
+#question{margin-bottom:7px}
+}
+<!--/vi-->
+<!--sources-->
+#matchNote{padding:12px 24px 0;color:#415b54;font-size:.87rem}
+#quote{padding-top:13px}
+#context{margin:0 23px 15px;padding:11px 14px;background:#fbf3e5;border:1px solid #ebdabd;border-radius:10px}
+#context summary{color:#77461a;font-weight:600}
+#contextText{color:var(--ink);font:1.08rem/1.7 Georgia,serif;white-space:pre-wrap}
+#sourceText,#contextSource{white-space:pre-line;line-height:1.65;padding:10px 0;overflow-wrap:anywhere}
+#sourceText details,#contextSource details{padding:7px 0 0;line-height:1.55}
+#sourceText summary,#contextSource summary{font-weight:400}
+#sourceText{padding-bottom:0}
+#carried{padding:11px 15px;margin:0 0 12px;border-left:3px solid #ba7742;color:#77461a;font-size:.85rem;background:#fbf3e5}
+#lang.machine{color:#784819;background:#fbefd9}
+#lang.variant{color:#513f79;background:#ece8f7}
+#lang{max-width:72%;overflow-wrap:anywhere}
+#flag{white-space:nowrap}
+@media(max-width:600px){
+#context{margin:0 13px 10px}
+#matchNote{font-size:.79rem;padding:9px 16px 0}
+#lang{max-width:65%}
+}
+<!--/sources-->
+<!--linked-->
+#parallel{display:inline-block;margin:8px 0 5px;padding:9px 13px;border-radius:8px;background:#e3f2ed;color:#125742;font-weight:650;font-size:14px;text-decoration:none}
+#parallel:hover,#parallel:focus-visible{background:#cae8dc;text-decoration:underline}
+#parallel+small{display:block;line-height:1.5}
+<!--/linked-->
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Study Partner">
+<div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7Q11 5 18 11Q25 5 33 7V28Q25 26 18 32Q11 26 3 28Z M18 11V32 M8 12L13 14 M8 17L13 19 M28 12L23 14 M28 17L23 19"/></svg>Study Partner</div>
+<button id="language">EN</button>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<button id="open" data-t="load"></button>
+<button id="save" class="filled" data-t="save"></button>
+</nav>
+</header>
+<main>
+<aside>
+<div class="kicker" data-t="offline"></div>
+<h1 data-t="title"></h1>
+<div class="row"><small id="count"></small><small id="percent"></small></div>
+<progress id="progress"></progress>
+<div id="cases"></div>
+<button id="reviewFlags"></button>
+<p data-t="help"></p>
+<p data-t="privacy"></p>
+</aside>
+<article>
+<!--aid-->
+<div class="reading"><strong>Đọc bằng tiếng Việt</strong><span>Chỉ chấm mức độ liên quan. Bản dịch máy dùng để tham khảo. Bạn không cần kiểm tra chữ Hán.</span></div>
+<!--/aid-->
+<!--sources-->
+<div class="reading"><strong>Cách chấm</strong><span>Chỉ chấm mức độ liên quan của đoạn chính với câu hỏi. Bạn không cần kiểm tra bản dịch hay chữ Hán.</span></div>
+<!--/sources-->
+<section id="task">
+<div class="row"><div id="step" class="kicker"></div><small id="location"></small></div>
+<h2 id="question"></h2>
+<!--vi-->
+<details id="originalQuestion" hidden><summary>Xem câu hỏi gốc</summary><div id="originalQuery"></div></details>
+<!--/vi-->
+<!--sources-->
+<p id="carried" hidden></p>
+<!--/sources-->
+<div class="panel">
+<div class="row"><span class="badge" id="lang"></span><button id="flag"></button></div>
+<!--sources-->
+<div id="matchNote"></div>
+<!--/sources-->
+<!--linked-->
+<a id="parallel" target="_blank" rel="noopener noreferrer">Đối chiếu đoạn gốc · Việt / Anh / Trung ↗</a>
+<small>Mở thẻ mới. Đóng thẻ để trở lại. Điểm chấm sau khi mở được ghi riêng.</small>
+<!--/linked-->
+<blockquote id="quote" tabindex="0"></blockquote>
+<small id="scroll" data-t="scroll" hidden></small>
+<!--sources-->
+<details id="context" hidden>
+<summary>Xem thêm đoạn cùng tác phẩm</summary>
+<p>Đoạn này chỉ để tham khảo. Chưa xác nhận đoạn nào tương ứng với nguyên văn. Hãy chấm đoạn chính ở trên.</p>
+<div id="contextText"></div><div id="contextSource"></div>
+</details>
+<details id="sourceVi" hidden><summary>Nguồn và ấn bản tiếng Việt</summary><div id="sourceText"></div></details>
+<!--/sources-->
+<details id="source"><summary data-t="details"></summary><div id="reference"></div></details>
+<div class="gradebox">
+<div class="row"><strong data-t="rating"></strong><small id="shortcut" data-t="shortcut"></small></div>
+<div id="grades"></div>
+</div>
+</div>
+<div class="actions">
+<button class="outlined" id="back" data-t="back"></button>
+<button id="skip" data-t="unsure"></button>
+<button class="outlined right" id="next" data-t="next"></button>
+</div>
+</section>
+<section id="end" class="panel" hidden>
+<div class="kicker" data-t="offline"></div>
+<h2 data-t="complete"></h2>
+<p id="total"></p>
+<p data-t="privacy"></p>
+<button id="finish" class="filled" data-t="save"></button>
+<button id="again" data-t="again"></button>
+</section>
+<p id="notice" role="status" aria-live="polite"></p>
+</article>
+</main>
+<script type="application/json" id="data">%%data%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const deck=JSON.parse($("data").textContent);
+const entries=deck.cards.flatMap((card,c)=>card.passages.map((passage,p)=>({card,c,passage,p})));
+const blank=()=>({grade:null,flag:false});
+let pos=0, lang=0, votes=new Map(), dirty=false;
+const labels={
+ title:["Đọc và đối chiếu","Passage review"],offline:["Phiên ngoại tuyến","Offline review"],load:["Mở tệp","Import"],save:["Lưu JSON","Save JSON"],
+ help:["Chọn mức độ liên quan cho từng trích đoạn. Dùng phím 0–3 để chấm và chuyển tiếp. Cờ màu cam đánh dấu mục cần xem lại.","Rate each passage on relevance. Press 0–3 to grade and advance. Amber marks items to revisit."],
+ privacy:["Dữ liệu chỉ ở trang này. Lưu tệp JSON trước khi đóng và mở lại tệp để tiếp tục. Lưu tệp không phê duyệt trích đoạn.","This page keeps your work in memory. Save a private JSON file before closing, then import it to resume. Saving grants no approvals."],
+ question:["Câu hỏi","Question"],passage:["Trích đoạn","Passage"],flag:["⚐ Đánh dấu","⚐ Flag"],flagged:["⚑ Đã đánh dấu","⚑ Flagged"],
+ details:["Nguồn và ấn bản","Source and edition"],rating:["Mức độ liên quan","Relevance"],shortcut:["Phím 0–3","Keys 0–3"],
+ scroll:["Cuộn để đọc tiếp ↓","Scroll inside the passage to read more ↓"],
+ back:["← Trước","← Back"],next:["Tiếp →","Next →"],unsure:["Chưa rõ","Unsure"],again:["Xem lại","Review again"],
+ complete:["Đã xem hết các trích đoạn","All passages reviewed"],rated:["đã chấm","graded"],marked:["Cần xem lại","Revisit"],skipped:["chưa rõ","unsure"],
+ saved:["Đã yêu cầu tải tệp. Hãy giữ tệp ở nơi riêng tư.","Download requested. Keep the file private."],
+ imported:["Đã mở tệp. Bạn có thể tiếp tục.","Imported. You can resume."],
+ overwrite:["Thay thế các đánh giá trên trang này?","Replace ratings on this page?"],
+ invalid:["Tệp không hợp lệ hoặc thuộc phiên khác.","Invalid file or different review set."],
+ vi:["Tiếng Việt","Vietnamese"],en:["Tiếng Anh","English"],"zh-Hans":["Tiếng Trung giản thể","Simplified Chinese"]
+};
+<!--aid-->
+const originalIds=new Set();
+<!--/aid-->
+<!--vi-->
+labels.title[0]="Đọc và đánh giá";
+labels.help[0]="Đọc câu hỏi và từng trích đoạn. Nhấn phím 0–3 để chấm rồi chuyển tiếp. Chọn “Chưa rõ” nếu cần xem lại.";
+labels.privacy[0]="Lưu tệp JSON trước khi đóng trang. Chọn “Mở tệp” để đọc tiếp phần còn lại. Điểm của bạn chỉ dùng để đối chiếu.";
+labels.imported[0]="Đã khôi phục tiến độ. Điểm cũ được giữ riêng cho đến khi bạn chấm lại.";
+labels.saved[0]="Hãy giữ tệp JSON ở nơi riêng tư để có thể tiếp tục sau.";
+labels.invalid[0]="Không thể mở tệp. Hãy chọn tệp JSON đã lưu cho bộ câu hỏi này.";
+const originalText=document.createElement("div");
+originalText.id="originalText";
+$("source").insertBefore(originalText,$("reference"));
+<!--/vi-->
+<!--linked-->
+const consulted=new Set(),parallelGrades=new Set();
+function markParallel(){if(entries[pos])consulted.add(entries[pos].passage.id)}
+$("parallel").onclick=markParallel;
+$("parallel").onauxclick=e=>{if(e.button===1)markParallel()};
+<!--/linked-->
+<!--sources-->
+const evidence=new Map(),contextSeen=new Set();
+const sourceKinds={native:"Nguyên văn tiếng Việt",matched:"Trích bản Việt lưu trong thư viện",variant:"Ấn bản Việt liên quan",machine:"Bản dịch máy"};
+const kindFor=p=>p.context&&($("context").open||contextSeen.has(p.id))?"machine_context":p.basis;
+const carried=id=>["original","vi"].includes(evidence.get(id));
+function address(el,x){
+ el.replaceChildren();
+ if(!x)return;
+ el.textContent=[
+ x.work_id+" · "+x.chapter_id+" · "+x.edition,
+ x.source_kind==="archive"?"Trích trực tiếp từ trang đã lưu.":x.provenance.endsWith("_archive_exact")?"Khớp với nội dung trang đã lưu sau khi chuẩn hóa Unicode và bỏ khoảng trắng.":"Địa chỉ do danh mục nguồn ghi nhận. Chưa xác nhận trùng khớp với bản trên trang đã lưu.",
+ x.proxy_recorded?"Bản lưu được lấy qua máy chủ trung gian.":"",
+ x.url
+ ].filter(Boolean).join("\n");
+ const more=document.createElement("details"),label=document.createElement("summary"),code=document.createElement("div");
+ label.textContent="Vị trí và mã kiểm tra tệp";
+ code.textContent=[
+ "Vị trí ký tự ["+x.start_offset+", "+x.end_offset+") · SHA-256 "+x.source_sha256,
+ "Tệp lưu trữ · SHA-256 "+x.archive_sha256
+ ].join("\n");
+ more.append(label,code);el.append(more);
+}
+const retainedIds=()=>Array.from(evidence.keys()).filter(carried);
+$("context").addEventListener("toggle",()=>{
+ const p=entries[pos]?.passage;
+ if($("context").open&&p?.context)contextSeen.add(p.id);
+});
+labels.title[0]="Đọc bản Việt";
+$("originalQuestion").querySelector("summary").textContent="Câu hỏi dịch máy · Xem bản gốc";
+labels.help[0]="Dùng phím 0–3 để chấm đoạn chính. Mở phần nguồn khi cần đối chiếu. Câu hỏi được soạn để thử nghiệm.";
+labels.imported[0]="Đã khôi phục tiến độ. Điểm từ các trang trước vẫn được tính riêng.";
+<!--/sources-->
+const scale=[
+ [["Không liên quan","Không đúng phạm vi"],["Irrelevant","Wrong scope or unrelated"]],
+ [["Cùng chủ đề","Chỉ trùng từ hoặc ý"],["Topical","Shared term or theme only"]],
+ [["Hỗ trợ một phần","Cần thêm trích đoạn"],["Partial","Needs more evidence"]],
+ [["Trực tiếp","Đủ bằng chứng"],["Direct","Sufficient evidence"]]
+];
+const t=key=>labels[key][lang];
+const vote=e=>votes.get(e.passage.id);
+const pending=e=>vote(e)&&(vote(e).flag||vote(e).grade===null);
+function show(){
+ document.documentElement.lang=lang?"en":"vi";
+ document.title="Study Partner · "+t("title");
+ $("language").textContent=lang?"VI":"EN";
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+ const graded=[...votes.values()].filter(v=>v.grade!==null).length;
+ const revisit=entries.filter(pending).length;
+ $("count").textContent=graded+" / "+entries.length+" "+t("rated");
+ $("percent").textContent=Math.round(100*graded/entries.length)+"%";
+ $("progress").max=entries.length;$("progress").value=graded;
+ $("progress").setAttribute("aria-label",t("rated"));
+ $("save").disabled=!votes.size;
+ $("reviewFlags").hidden=!revisit;
+ $("reviewFlags").textContent=t("marked")+" · "+revisit;
+<!--sources-->
+ let carryLink=$("carryLink");
+ if(!carryLink){
+  carryLink=document.createElement("button");
+  carryLink.id="carryLink";
+  $("reviewFlags").after(carryLink);
+  carryLink.onclick=()=>{
+   const i=entries.findIndex((e,i)=>i>pos&&carried(e.passage.id));
+   jump(i<0?entries.findIndex(e=>carried(e.passage.id)):i);
+  };
+ }
+ carryLink.hidden=!retainedIds().length;
+ carryLink.textContent="Xem điểm từ bản trước · "+retainedIds().length;
+<!--/sources-->
+ $("cases").replaceChildren();
+ deck.cards.forEach((card,i)=>{
+  const b=document.createElement("button");
+  const list=entries.filter(e=>e.c===i);
+  b.textContent=i+1;b.setAttribute("aria-label",t("question")+" "+(i+1));
+  b.className=list.some(pending)?"marked":list.every(vote)?"done":"";
+  b.setAttribute("aria-current",String(entries[pos]?.c===i));
+  b.onclick=()=>jump(entries.indexOf(list.find(e=>!vote(e))||list[0]));
+  $("cases").append(b);
+ });
+ const active=$("cases").querySelector("[aria-current=true]");
+ if(active && $("cases").scrollWidth>$("cases").clientWidth) $("cases").scrollLeft=active.offsetLeft-$("cases").offsetLeft-90;
+ $("task").hidden=pos===entries.length;$("end").hidden=!$("task").hidden;
+ if($("task").hidden){
+  $("total").textContent=graded+" / "+entries.length+" "+t("rated")+" · "+(votes.size-graded)+" "+t("skipped")+" · "+t("marked")+" "+revisit;
+  return;
+ }
+ const e=entries[pos], v=vote(e)||blank();
+ $("step").textContent=t("question")+" "+(e.c+1)+" / "+deck.cards.length;
+ $("location").textContent=t("passage")+" "+(e.p+1)+" / "+e.card.passages.length;
+ $("question").textContent=e.card.query;
+ $("lang").textContent=t(e.passage.lang);
+ $("quote").lang=e.passage.lang;
+ if($("quote").textContent!==e.passage.text)$("quote").textContent=e.passage.text;
+ $("reference").textContent=[e.passage.work_id,e.passage.chapter_id,e.passage.edition].join(" · ");
+<!--vi-->
+ const q=e.card.original_query;
+ $("originalQuestion").hidden=!q;
+ $("originalQuery").textContent=q||"";
+ $("originalQuery").lang=/[\u3400-\u9fff]/.test(q||"")?"zh-Hans":"en";
+ const original=e.passage.original_text;
+ const language=e.passage.lang==="en"?"tiếng Anh":"tiếng Trung giản thể";
+ $("quote").lang="vi";
+ $("lang").textContent=original?"Bản dịch máy":"Nguyên văn tiếng Việt";
+ $("source").querySelector("summary").textContent=original?"Xem nguyên văn "+language+" và nguồn":"Nguồn và ấn bản";
+ originalText.lang=e.passage.lang;
+ originalText.hidden=!original;
+ originalText.textContent=original||"";
+<!--/vi-->
+<!--sources-->
+ const p=e.passage,x=p.locator;
+ $("lang").className="badge "+p.basis;
+ $("lang").textContent=sourceKinds[p.basis];
+ if(x?.provenance.endsWith("_archive_exact")&&p.basis!=="native"){
+  $("lang").textContent=p.basis==="variant"?"Ấn bản Việt chính thức khác":"Trích bản Việt chính thức";
+ }
+ const notes={
+  native:"Đoạn gốc bằng tiếng Việt. Giữ nguyên lời văn của ấn bản đã lưu.",
+  matched:"Máy đề xuất đoạn tương ứng. Chưa có người xác nhận.",
+  variant:"Máy đề xuất một bản khác có nội dung gần nhau. Hai bản có thể khác câu chữ.",
+  machine:"Bản dịch máy để tham khảo. Chưa tìm được đoạn tiếng Việt tương ứng đủ tin cậy."
+ };
+ $("matchNote").textContent=notes[p.basis];
+ $("sourceVi").hidden=!x;
+ address($("sourceText"),x);
+ if(x){
+  const site=new URL(x.url).hostname;
+  $("sourceVi").querySelector("summary").textContent="Nguồn và ấn bản · "+site;
+ }
+ $("source").hidden=p.basis==="native";
+ $("context").hidden=!p.context;
+ $("contextText").textContent=p.context?.text||"";
+ address($("contextSource"),p.context?.locator);
+ $("carried").hidden=!carried(p.id);
+ $("carried").textContent="Điểm cũ thuộc "+(evidence.get(p.id)==="vi"?"trang dịch máy":"trang nguyên văn")+". Chấm lại để ghi nhận lựa chọn cho đoạn đang hiển thị.";
+<!--/sources-->
+<!--linked-->
+ $("parallel").href=deck.links[p.id];
+<!--/linked-->
+ $("flag").className=v.flag?"flagged":"";
+ $("flag").textContent=t(v.flag?"flagged":"flag");
+ $("flag").setAttribute("aria-pressed",String(v.flag));
+ $("grades").replaceChildren();
+ scale.forEach((item,i)=>{
+  const b=document.createElement("button"),n=document.createElement("b"),small=document.createElement("span");
+  n.textContent=i;small.textContent=item[lang][1];b.append(n,item[lang][0],small);
+  b.setAttribute("aria-pressed",String(v.grade===i));
+  b.onclick=()=>rate(i);$("grades").append(b);
+ });
+ $("back").disabled=!pos;
+ $("next").disabled=pos===entries.length-1 && !vote(e);
+ hint();
+}
+function hint(){
+ const q=$("quote");
+ $("scroll").hidden=q.scrollHeight-q.scrollTop<=q.clientHeight+2;
+}
+$("quote").addEventListener("scroll",hint);
+window.addEventListener("resize",hint);
+function jump(i){
+<!--sources-->
+ $("sourceVi").open=false;
+ $("context").open=false;
+<!--/sources-->
+<!--vi-->
+ $("originalQuestion").open=false;
+<!--/vi-->
+ pos=i;$("notice").textContent="";$("source").open=false;show();$("quote").scrollTop=0;hint();
+ if(matchMedia("(max-width:850px)").matches) window.scrollTo(0,0);
+}
+function next(){
+ let i=pos+1;
+ if(i>=entries.length){
+  const gap=entries.findIndex(e=>!vote(e));
+  i=gap===-1?entries.length:gap;
+ }
+ jump(i);
+}
+function rate(grade){
+ const e=entries[pos];if(!e)return;
+<!--aid-->
+ originalIds.delete(e.passage.id);
+<!--/aid-->
+<!--sources-->
+ evidence.set(e.passage.id,kindFor(e.passage));
+<!--/sources-->
+<!--linked-->
+ if(consulted.has(e.passage.id))parallelGrades.add(e.passage.id);
+<!--/linked-->
+ votes.set(e.passage.id,{grade,flag:vote(e)?.flag||false});dirty=true;next();
+}
+$("flag").onclick=()=>{
+ const e=entries[pos],v=vote(e)||blank();
+<!--sources-->
+ if(!vote(e))evidence.set(e.passage.id,kindFor(e.passage));
+<!--/sources-->
+ votes.set(e.passage.id,{grade:v.grade,flag:!v.flag});dirty=true;show();
+};
+$("language").onclick=()=>{lang=1-lang;show()};
+$("next").onclick=next;
+$("back").onclick=()=>jump(Math.max(pos-1,0));
+$("skip").onclick=()=>rate(null);
+$("reviewFlags").onclick=()=>{let i=entries.findIndex((e,i)=>i>pos&&pending(e));jump(i>=0?i:entries.findIndex(pending))};
+$("again").onclick=()=>jump(0);
+function save(){
+ const ratings=Array.from(votes,([id,v])=>({id,...v}));
+<!--aid-->
+ const packet={schema:deck.schema,deck:deck.deck,ratings,view:"vi",vietnamese_sha256:deck.vietnamese_sha256,original_ids:Array.from(originalIds)};
+ const file=new Blob([JSON.stringify(packet)],{type:"application/json"});
+ const link=document.createElement("a");link.href=URL.createObjectURL(file);
+ link.download="calibration-vi-"+deck.deck.slice(0,12)+".json";link.click();
+<!--/aid-->
+<!--unlinked-->
+ const packet={schema:deck.schema,deck:deck.deck,ratings,view:"vi-sources",vietnamese_sha256:deck.vietnamese_sha256,
+  sources_sha256:deck.sources_sha256,evidence:Object.fromEntries(evidence)};
+ const file=new Blob([JSON.stringify(packet)],{type:"application/json"});
+ const link=document.createElement("a");link.href=URL.createObjectURL(file);
+ link.download="calibration-vi-sources-"+deck.deck.slice(0,12)+".json";link.click();
+<!--/unlinked-->
+<!--linked-->
+ const packet={schema:deck.schema,deck:deck.deck,ratings,view:"vi-linked",vietnamese_sha256:deck.vietnamese_sha256,
+  sources_sha256:deck.sources_sha256,evidence:Object.fromEntries(evidence),reader_sha256:deck.reader_sha256,parallel_ids:Array.from(parallelGrades)};
+ const file=new Blob([JSON.stringify(packet)],{type:"application/json"});
+ const link=document.createElement("a");link.href=URL.createObjectURL(file);
+ link.download="calibration-vi-linked-"+deck.deck.slice(0,12)+".json";link.click();
+<!--/linked-->
+<!--base-->
+ const file=new Blob([JSON.stringify({schema:deck.schema,deck:deck.deck,ratings})],{type:"application/json"});
+ const link=document.createElement("a");link.href=URL.createObjectURL(file);
+ link.download="calibration-"+deck.deck.slice(0,12)+".json";link.click();
+<!--/base-->
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+ $("notice").textContent=t("saved");dirty=false;
+}
+$("save").onclick=$("finish").onclick=save;
+$("open").onclick=()=>$("file").click();
+const exact=(x,keys)=>x && typeof x==="object" && !Array.isArray(x) && Object.keys(x).sort().join(",")===keys;
+$("file").onchange=async()=>{
+ const file=$("file").files[0];$("file").value="";if(!file)return;
+ try{
+  if(file.size>131072)throw Error();
+  const raw=(await file.text()).trim(),x=JSON.parse(raw);
+  if(JSON.stringify(x)!==raw)throw Error();
+<!--linked-->
+  let restored=[];
+  if(x.view==="vi-linked"){
+   if(x.reader_sha256!==deck.reader_sha256||!Array.isArray(x.parallel_ids)||new Set(x.parallel_ids).size!==x.parallel_ids.length)throw Error();
+   restored=x.parallel_ids;
+   delete x.reader_sha256;delete x.parallel_ids;x.view="vi-sources";
+  }
+<!--/linked-->
+<!--sources-->
+  const oldView=x.view;
+  let saved;
+  if(oldView==="vi-sources"){
+   if(!exact(x,["schema","deck","ratings","view","vietnamese_sha256","sources_sha256","evidence"].sort().join(","))||
+      x.vietnamese_sha256!==deck.vietnamese_sha256||x.sources_sha256!==deck.sources_sha256||
+      !x.evidence||typeof x.evidence!=="object"||Array.isArray(x.evidence))throw Error();
+   saved=new Map(Object.entries(x.evidence));
+   delete x.view;delete x.vietnamese_sha256;delete x.sources_sha256;delete x.evidence;
+  }
+<!--/sources-->
+<!--vi-->
+  let retained;
+  if(x.view==="vi"){
+   if(!exact(x,"deck,original_ids,ratings,schema,vietnamese_sha256,view")||x.vietnamese_sha256!==deck.vietnamese_sha256||
+      !Array.isArray(x.original_ids)||new Set(x.original_ids).size!==x.original_ids.length)throw Error();
+   retained=x.original_ids;
+   delete x.view;delete x.vietnamese_sha256;delete x.original_ids;
+  }
+<!--/vi-->
+  if(!exact(x,"deck,ratings,schema")||x.deck!==deck.deck||x.schema!==deck.schema||!Array.isArray(x.ratings)||x.ratings.length>entries.length)throw Error();
+  const incoming=new Map();
+  for(const v of x.ratings){
+   if(!exact(v,"flag,grade,id")||!entries.some(e=>e.passage.id===v.id)||incoming.has(v.id)||typeof v.flag!=="boolean"||
+      !(v.grade===null||Number.isInteger(v.grade)&&v.grade>=0&&v.grade<=3))throw Error();
+   incoming.set(v.id,{grade:v.grade,flag:v.flag});
+  }
+<!--vi-->
+  retained=retained||Array.from(incoming.keys());
+  if(retained.some(id=>!incoming.has(id)))throw Error();
+<!--/vi-->
+<!--sources-->
+  if(!saved){
+   const original=new Set(retained);
+   saved=new Map(Array.from(incoming.keys(),id=>[id,original.has(id)?"original":"vi"]));
+  }
+  if(saved.size!==incoming.size)throw Error();
+  for(const id of incoming.keys()){
+   const p=entries.find(e=>e.passage.id===id).passage,mode=saved.get(id);
+   if(!["original","vi",p.basis].includes(mode)&&!(p.context&&mode==="machine_context"))throw Error();
+  }
+<!--/sources-->
+<!--linked-->
+  if(restored.some(id=>!incoming.has(id)||["original","vi"].includes(saved.get(id))))throw Error();
+<!--/linked-->
+  if(votes.size&&!confirm(t("overwrite")))return;
+<!--aid-->
+  originalIds.clear();
+  retained.forEach(id=>originalIds.add(id));
+<!--/aid-->
+<!--sources-->
+  evidence.clear();contextSeen.clear();
+  for(const [id,mode] of saved){
+   evidence.set(id,mode);
+   if(mode==="machine_context")contextSeen.add(id);
+  }
+<!--/sources-->
+<!--linked-->
+  parallelGrades.clear();consulted.clear();
+  for(const id of restored){parallelGrades.add(id);consulted.add(id)}
+<!--/linked-->
+  votes=incoming;dirty=false;
+  const i=entries.findIndex(e=>!vote(e));jump(i<0?entries.length:i);$("notice").textContent=t("imported");
+ }catch{$("notice").textContent=t("invalid")}
+};
+document.addEventListener("keydown",e=>{
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&/^[0-3]$/.test(e.key))rate(+e.key);
+});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=true}});
+show();
+</script>
+</body>
+</html>

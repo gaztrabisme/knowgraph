@@ -1,0 +1,48 @@
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "knowgraph"
+version = "0.1.0"
+description = "A local study partner with collection-scoped source verification"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.14,<5",
+  "duckdb>=1.5.4,<1.6",
+  "fastapi==0.168.4",
+  "httpx>=0.28.1,<0.29",
+  "mcp==2.2.0",
+  "numpy>=2.3,<3",
+  "opencc-python-reimplemented==0.1.7",
+  "pillow>=12.3,<13",
+  "pydantic>=2.13,<3",
+  "PyJWT[crypto]==2.14.0",
+  "pymupdf>=1.26,<2",
+  "qdrant-client>=1.19,<2",
+  "requests>=2.34,<3",
+  "sentence-transformers==6.1.0",
+  "torch>=2.12,<3",
+  "transformers==5.19.0",
+  "uvicorn>=0.53,<0.54"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10"]
+
+[project.scripts]
+knowgraph-access = "knowgraph.access_launch:main"
+knowgraph-acquisition = "knowgraph.acquisition:main"
+knowgraph-partner = "knowgraph.cli:main"
+knowgraph-web = "knowgraph.web:main"
+knowgraph-mcp = "knowgraph.mcp_server:main"
+knowgraph-dream = "knowgraph.dream:main"
+knowgraph-ingest = "knowgraph.ingest:main"
+knowgraph-benchmark = "knowgraph.benchmark:main"
+knowgraph-seed = "knowgraph.seed:main"
+knowgraph-visual = "knowgraph.visual:main"
+knowgraph-parallel-reader = "knowgraph.parallel_reader:main"
+
+[tool.uv.build-backend]
+module-root = ""

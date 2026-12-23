@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%script%%'; style-src 'sha256-%%style%%'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Đọc và góp ý · Study Partner</title>
+<style>
+%%common%%
+nav,main{max-width:1240px}
+main{padding-top:24px}
+.brand{font-size:1.24rem}
+nav button{font-size:.88rem;padding:9px 13px}
+h1{font-size:clamp(1.55rem,3.2vw,2.05rem);margin:5px 0}
+#roles{display:flex;gap:5px;padding:4px;background:#e8ebe5;border-radius:12px;width:fit-content}
+#roles button{border:none;padding:10px 15px;background:transparent;font-size:.87rem}
+#roles button[aria-pressed=true]{color:white;background:var(--green)}
+#rule{font-size:.96rem;line-height:1.55;color:var(--dim);margin:10px 0 20px;max-width:85ch}
+#select{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#track{min-width:165px;flex:1;max-width:325px;color:var(--green);font-size:.88rem}
+progress{display:block;width:100%;height:8px;border:none;accent-color:var(--green);border-radius:10px;margin-top:7px;background:#e3e6df}
+progress::-webkit-progress-bar{background:#e3e6df;border-radius:10px}
+progress::-webkit-progress-value{background:var(--green);border-radius:10px}
+select{padding:8px 10px;font-size:.89rem}
+#notice{font-size:.88rem;color:var(--warn);padding:12px 0}
+#notice:empty{padding:5px 0}
+#position{font-weight:600;color:var(--green);font-size:.91rem}
+#status{margin-left:auto;font-size:.84rem;color:var(--dim)}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:10px}
+article{display:flex;flex-direction:column;align-items:flex-start;padding:20px}
+article>div{width:100%}
+article .heading{font-weight:650;font-size:.9rem;line-height:1.45}
+article .stamp{font-size:.81rem;color:var(--dim);margin-top:5px}
+article .reading{font:1.21rem/1.72 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 20px}
+article .reading:lang(zh-Hans){font-size:1.3rem;line-height:1.9}
+article details{padding-top:12px;border-top:1px solid #e7e9e2;width:100%;margin-top:auto}
+article details .reading{font-size:1.07rem;line-height:1.65;margin-bottom:10px}
+article details+details{margin-top:12px}
+.facts{font:.8rem/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;color:var(--dim)}
+h2{font:600 1rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
+#question{margin:21px 0 9px}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#choices button{text-align:left;padding:13px 14px;display:flex;flex-direction:column;gap:4px;color:var(--ink);font-size:.92rem}
+#choices button small{font-weight:400;font-size:.83rem}
+#choices button[aria-pressed=true]{background:var(--wash);border:2px solid var(--green);padding:12px 13px}
+#confirm{border:1px solid #e1ded2;border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:9px;background:#fff9ef;color:#614d2c;font-size:.91rem;margin:14px 0}
+#confirm input{appearance:auto;accent-color:var(--green);width:18px;height:18px;padding:0;flex-shrink:0}
+#bottom{margin-top:16px}
+#bottom button{font-size:.87rem}
+#footer{border-top:1px solid var(--line);padding-top:15px;margin-top:25px}
+#footer p{font-size:.87rem;color:var(--dim);margin-top:10px}
+#finished{padding:25px;margin-top:18px}
+#finished p{margin:10px 0 18px}
+#jump{max-width:185px}
+@media(max-width:800px){#choices{grid-template-columns:repeat(2,minmax(0,1fr))}#compare{grid-template-columns:1fr}article{padding:16px}article .reading{margin:8px 0 14px;font-size:1.09rem}#track{max-width:none;width:100%;flex:auto}#roles{width:100%}#roles button{flex:1;padding:9px 6px;font-size:.82rem}#select{gap:10px}#select .actions{width:100%;flex-wrap:nowrap}#select select{flex:1;max-width:100%;font-size:.84rem}#bottom .actions{gap:4px}#rule{font-size:.88rem;margin-bottom:15px}#compare{gap:10px}}
+@media(max-width:540px){nav{flex-wrap:nowrap;gap:4px}nav button{font-size:.8rem;padding:8px 9px}.brand{font-size:.99rem}nav .actions{flex-wrap:nowrap}#status{max-width:50%;text-align:right;font-size:.8rem}#choices button{padding:11px 12px;font-size:.87rem}#choices button[aria-pressed=true]{padding:10px 11px}#choices button small{font-size:.8rem}#bottom{gap:8px}#bottom button{padding:9px 10px}#jump{max-width:120px}main{padding-top:17px}}
+</style></head>
+<body>
+<header><nav><span class="brand">Study Partner</span><div class="actions">
+<button id="import">Mở tệp</button><input type="file" id="file" hidden accept=".json,application/json">
+<button id="save" class="primary">Lưu JSON</button>
+</div></nav></header>
+<main>
+<div class="timeline"><div><div class="kicker">Góp ý tự nguyện · Ngoại tuyến</div><h1 id="title"></h1></div>
+<div id="roles" role="group" aria-label="Chọn cách đọc">
+<button id="reader">Đọc tiếng Việt</button>
+<button id="bilingual">Đối chiếu song ngữ</button>
+</div></div>
+<p id="rule"></p>
+<div id="select">
+<div id="track"><span id="progressText"></span><progress id="progress"></progress></div>
+<div class="actions">
+<select id="pair" aria-label="Cặp ngôn ngữ"><option value="all">Mọi cặp ngôn ngữ</option><option value="en,vi">Việt · Anh</option><option value="vi,zh-Hans">Việt · Trung</option><option value="en,zh-Hans">Anh · Trung</option></select>
+<select id="scope" aria-label="Danh sách"><option value="priority">Gợi ý trước</option><option value="all">Tất cả</option></select>
+</div></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="task">
+<div class="timeline"><div id="position"></div><span id="status"></span></div>
+<div id="compare"></div>
+<label id="confirm" hidden><input type="checkbox" id="checked" autocomplete="off"><span>Tôi đọc được cả hai ngôn ngữ và đã đối chiếu trực tiếp hai bản gốc này.</span></label>
+<h2 id="question"></h2>
+<div id="choices"></div>
+<div class="timeline" id="bottom"><div class="actions"><button id="prev">← Trước</button><button id="next">Tiếp →</button></div>
+<button id="skip">Để sau</button>
+<select id="jump" aria-label="Đi đến cặp"></select>
+</div></section>
+<section id="finished" class="card" hidden>
+<h2 id="endTitle"></h2><p id="endText"></p>
+<div class="actions"><button class="primary" id="finish">Lưu JSON</button><button id="again">Xem lại</button><button id="more">Xem tất cả</button></div>
+</section>
+<details id="footer"><summary>Phạm vi và cách lưu</summary>
+<p>Có thể bỏ qua bất kỳ cặp nào. Danh sách gợi ý có cả những cặp cần xem thêm và cặp được lấy để kiểm tra. Thứ tự không biểu thị mức độ phù hợp.</p>
+<p>Phần đọc tiếng Việt chỉ ghi nhận điều bạn muốn lưu ý. Những cặp có tiếng Trung giản thể nằm ở phần đối chiếu song ngữ. Người biết cả hai ngôn ngữ mới có thể so sánh hai bản gốc. Không dùng bản dịch máy để kết luận về độ chính xác của bản gốc.</p>
+<p>“Lưu JSON” tải về tệp riêng chứa mã hồ sơ, mã cặp và lựa chọn. Không có đoạn văn hay tên người đọc. Mở lại tệp trong đúng phiên bản trang này để tiếp tục. Lưu trước khi đóng trang. Trang không tự gửi thông tin hoặc thay đổi dữ liệu nghiên cứu.</p>
+</details>
+</main>
+<script type="application/json" id="data">%%data%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),deck=JSON.parse($("data").textContent);
+const byId=new Map(deck.items.map(x=>[x.id,x]));
+const languages={vi:"Tiếng Việt",en:"Tiếng Anh","zh-Hans":"Tiếng Trung giản thể"};
+const sourceLabels={native:"Nguyên văn tiếng Việt",witness:"Đoạn tiếng Việt cùng tác phẩm",machine:"Bản dịch máy để tham khảo",unavailable:"Chưa có bản đọc tiếng Việt"};
+const options={
+ reader:[["meaning","Khác ý","Hai bên nói về việc khác nhau."],["detail","Chi tiết khác","Có chỗ thêm, thiếu hoặc thay đổi."],["unclear","Khó hiểu","Tôi muốn nhờ người khác xem lại."],["clear","Chưa thấy vấn đề","Chỉ dựa vào phần tiếng Việt."]],
+ bilingual:[["F","Trọn ý","Cùng nội dung, đủ mọi chi tiết và điều kiện."],["P","Một phần","Chung một ý cụ thể, có thêm, thiếu hoặc đổi ý."],["D","Khác nội dung","Chỉ cùng chủ đề hoặc không có ý chính chung."],["U","Chưa đủ căn cứ","Quá ngắn, mơ hồ hoặc thiếu ngữ cảnh."]]
+};
+const make=(tag,value,cls="")=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;return e};
+let role="reader",list=[],pos=0,answers=new Map(),dirty=false;
+const owner=()=>role==="reader";
+const key=(id,r=role)=>r+"."+id;
+const preferred=row=>deck.priority.includes(row.id);
+const current=()=>list[pos];
+const known=row=>answers.get(key(row.id));
+const complete=row=>known(row)&&known(row).value!=="later";
+const pair=row=>row.sides.map(s=>s.original.lang).sort().join(",");
+function details(label,span,quote){
+ const field=make("details",""),summary=make("summary",label);
+ field.append(summary);
+ if(quote){const text=make("p",span.text,"reading");text.lang=span.lang;field.append(text)}
+ const facts=[span.work_id,span.edition,span.chapter_id,span.unit_id,"Ký tự ["+span.start_offset+", "+span.end_offset+")","SHA-256 · "+span.source_sha256,span.url];
+ field.append(make("div",facts.filter(Boolean).join("\n"),"facts"));
+ return field;
+}
+function sideCard(side,index){
+ const o=side.original,name=languages[o.lang];
+ const box=make("article","","card");
+ const header=make("div","","heading");
+ header.textContent=(index===0?"A":"B")+" · "+(owner()?sourceLabels[side.mode]:name);
+ box.append(header);
+ let source=o.text,lang=o.lang;
+ if(owner()){
+  lang="vi";source=side.mode==="native"?o.text:side.mode==="machine"?side.aid:side.witness?.text||"";
+  if(side.mode!=="native")box.append(make("div",side.mode==="witness"?"Máy ghép theo nội dung. Có thể khác ý.":"Nguồn · "+name+". Bản dịch có thể sai.","stamp"));
+ }
+ const text=make("p",source,"reading");text.lang=lang;
+ box.append(text,details(owner()&&o.lang!=="vi"?"Xem bản gốc · "+name:"Nguồn và vị trí",o,owner()&&o.lang!=="vi"));
+ if(side.mode==="witness"){
+  box.append(details(owner()?"Nguồn đoạn tiếng Việt":"Tham khảo sau khi đọc · Đoạn Việt máy ghép",side.witness,!owner()));
+ }else if(!owner()&&side.mode==="machine"){
+  const more=make("details","");
+  more.append(make("summary","Bản dịch máy · Chỉ để đọc thêm"),make("p",side.aid,"reading"));
+  box.append(more);
+ }
+ return box;
+}
+function choose(value){
+ const row=current();if(!row)return;
+ if(!owner()&&!$("checked").checked&&value!=="later")return;
+ answers.set(key(row.id),{id:row.id,role,value,originals:!owner()&&value!=="later"});
+ dirty=true;
+ const other=list.findIndex((r,i)=>i>pos&&!known(r));
+ const missed=list.findIndex(r=>!known(r));
+ pos=other>=0?other:missed>=0?missed:list.length;
+ show();
+}
+function show(){
+ const row=current(),done=list.filter(complete).length;
+ $("notice").textContent="";
+ $("reader").setAttribute("aria-pressed",String(owner()));
+ $("bilingual").setAttribute("aria-pressed",String(!owner()));
+ $("title").textContent=owner()?"Đọc và góp ý":"So sánh hai bản gốc";
+ $("rule").textContent=owner()?"Đọc hai phần tiếng Việt và đánh dấu điều bạn muốn kiểm tra. Bạn có thể bỏ qua, không cần biết tiếng Anh hoặc tiếng Trung.":"Chỉ chọn cặp ngôn ngữ bạn đọc được. Đánh giá nội dung từ hai bản gốc. Các phần tham khảo không dùng làm căn cứ.";
+ $("pair").hidden=owner();
+ $("progressText").textContent=done+" / "+list.length+" cặp đã góp ý";
+ $("progress").max=Math.max(list.length,1);$("progress").value=done;
+ $("save").disabled=$("finish").disabled=!answers.size;
+ $("finished").hidden=!!row;$("task").hidden=!row;
+ $("compare").replaceChildren();$("choices").replaceChildren();
+ $("checked").checked=false;
+ if(!row){
+  $("endTitle").textContent=list.length?"Đã xem hết danh sách này":"Chưa có cặp trong danh sách";
+  $("endText").textContent=list.length?"Bạn đã góp ý "+done+" cặp. Có thể lưu tệp rồi xem lại sau.":"Bạn có thể xem các cặp khác.";
+  $("again").hidden=!list.length;$("more").hidden=$("scope").value==="all";
+  window.scrollTo(0,0);return;
+ }
+ const saved=known(row);
+ $("position").textContent="Cặp "+(pos+1)+" / "+list.length;
+ $("status").textContent=saved?(saved.value==="later"?"Để sau":"Đã ghi · "+options[role].find(o=>o[0]===saved.value)[1]):"Chưa góp ý";
+ row.sides.forEach((s,i)=>$("compare").append(sideCard(s,i)));
+ $("confirm").hidden=owner();
+ $("question").textContent=owner()?"Có điều gì cần kiểm tra thêm?":"Hai bản gốc truyền đạt cùng nội dung đến mức nào?";
+ for(const [v,title,sub] of options[role]){
+  const b=make("button","");b.append(make("span",title),make("small",sub));
+  b.setAttribute("aria-pressed",String(saved?.value===v));
+  b.disabled=!owner();b.onclick=()=>choose(v);$("choices").append(b);
+ }
+ $("prev").disabled=pos===0;$("next").disabled=pos===list.length-1;
+ $("jump").replaceChildren(...list.map((r,i)=>new Option("Cặp "+(i+1)+(complete(r)?" ✓":known(r)?" · Để sau":""),i)));
+ $("jump").value=String(pos);window.scrollTo(0,0);
+}
+function select(reset=false){
+ const pool=deck.items.filter(r=>owner()?r.reader:$("pair").value==="all"||pair(r)===$("pair").value);
+ $("scope").options[0].textContent="Gợi ý trước · "+pool.filter(preferred).length;
+ $("scope").options[1].textContent="Tất cả · "+pool.length;
+ list=$("scope").value==="priority"?pool.filter(preferred):pool;
+ const first=list.findIndex(r=>!known(r));
+ pos=reset?0:first<0?list.length:first;
+ show();
+}
+$("reader").onclick=()=>{role="reader";$("scope").value="priority";select()};
+$("bilingual").onclick=()=>{role="bilingual";$("scope").value="priority";select()};
+$("scope").onchange=$("pair").onchange=()=>select(true);
+$("checked").onchange=()=>{for(const b of $("choices").children)b.disabled=!$("checked").checked};
+$("jump").onchange=()=>{pos=+$("jump").value;show()};
+$("prev").onclick=()=>{pos--;show()};
+$("next").onclick=()=>{pos++;show()};
+$("skip").onclick=()=>choose("later");
+$("more").onclick=()=>{$("scope").value="all";select()};
+$("again").onclick=()=>select(true);
+function save(){
+ const data={schema:deck.schema,version:deck.version,answers:Array.from(answers.values())};
+ const link=make("a","");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+ link.download="gop-y-"+deck.version.slice(0,12)+".json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+ $("notice").textContent="Đã yêu cầu tải tệp riêng. Kiểm tra thư mục tải xuống trước khi đóng trang.";dirty=false;
+}
+$("save").onclick=$("finish").onclick=save;
+$("import").onclick=()=>$("file").click();
+const exact=(x,keys)=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join(",")===keys;
+$("file").onchange=async()=>{
+ const f=$("file").files[0];$("file").value="";if(!f)return;
+ try{
+  if(f.size>65536)throw Error();
+  const raw=(await f.text()).trim(),data=JSON.parse(raw);
+  if(JSON.stringify(data)!==raw||!exact(data,"answers,schema,version")||data.schema!==deck.schema||data.version!==deck.version||!Array.isArray(data.answers)||data.answers.length>deck.items.length*2)throw Error();
+  const incoming=new Map();
+  for(const a of data.answers){
+   if(!exact(a,"id,originals,role,value")||!byId.has(a.id)||!["reader","bilingual"].includes(a.role)||incoming.has(key(a.id,a.role)))throw Error();
+   if(a.role==="reader"&&!byId.get(a.id).reader)throw Error();
+   if(a.value!=="later"&&!options[a.role].some(q=>q[0]===a.value))throw Error();
+   if(a.originals!==(a.role==="bilingual"&&a.value!=="later"))throw Error();
+   incoming.set(key(a.id,a.role),a);
+  }
+  if(answers.size&&!confirm("Thay lựa chọn trên trang bằng nội dung tệp này?"))return;
+  answers=incoming;dirty=false;select();
+  $("notice").textContent="Đã mở tệp · "+answers.size+" lựa chọn ở cả hai chế độ.";
+ }catch{$("notice").textContent="Không mở được tệp. Hãy chọn đúng tệp JSON đã lưu từ phiên bản này."}
+};
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+select();
+</script>
+</body></html>

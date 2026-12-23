@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%script%%'; style-src 'sha256-%%style%%'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Thư viện đối chiếu · Study Partner</title>
+<style>
+%%common%%
+nav,main{max-width:1180px}
+.intro{padding:12px 0 22px}
+h1{margin:6px 0}
+#filter{display:grid;grid-template-columns:minmax(0,1fr) 215px 85px;gap:12px;align-items:end;padding:18px;box-shadow:0 3px 12px #17312804}
+#filter input,#filter select,#filter button{height:46px}
+.result{margin:26px 0 13px}
+#books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+article{display:flex;flex-direction:column;padding:20px;gap:10px}
+article:hover{border-color:#91aba0}
+article .actions{margin-top:auto;padding-top:8px}
+article a{overflow-wrap:anywhere}
+article h2 a{color:var(--ink)}
+article .button{font-size:.82rem;padding:7px 10px}
+.number{font-size:.73rem;letter-spacing:.05em;color:var(--green);font-variant-numeric:tabular-nums;font-weight:600}
+#jump{margin:8px 0 16px;background:var(--wash);border-radius:12px;padding:14px;display:block;overflow-wrap:anywhere}
+@media(max-width:740px){
+#books{grid-template-columns:1fr}
+#filter{grid-template-columns:1fr auto;gap:9px;padding:13px}
+#filter label:first-child{grid-column:span 2}
+article{padding:15px}
+#total{max-width:42%;font-size:.76rem;text-align:right}
+}
+</style>
+</head>
+<body>
+<header><nav><span class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7Q11 5 18 11Q25 5 33 7V28Q25 26 18 32Q11 26 3 28Z M18 11V32 M8 12L13 14 M8 17L13 19 M28 12L23 14 M28 17L23 19"/></svg>Study Partner</span><span id="total" class="muted"></span></nav></header>
+<main>
+<section class="intro">
+<div class="kicker">Thư viện ngoại tuyến</div>
+<h1>Đọc và đối chiếu</h1>
+<p class="muted">Chọn một ngôn ngữ để bắt đầu. Các đoạn ghép bằng máy chỉ là gợi ý để bạn tự đối chiếu.</p>
+</section>
+<section id="filter" class="card">
+<label>Tác phẩm hoặc mã đoạn<input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Nhập tên sách hoặc dán mã đoạn"></label>
+<label>Ngôn ngữ ban đầu<select id="language"><option value="">Tất cả ngôn ngữ</option><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option><option value="zh-Hans">Tiếng Trung giản thể</option></select></label>
+<button class="primary" id="go">Mở →</button>
+</section>
+<div class="timeline result"><strong id="status" role="status"></strong><button id="reset">Đặt lại</button></div>
+<a id="jump" hidden></a>
+<div id="books"></div>
+</main>
+<script type="application/json" id="data">%%data%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent);
+const names={vi:"Tiếng Việt",en:"Tiếng Anh","zh-Hans":"Trung giản thể"};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/g,"d").replace(/[\s_-]+/g," ").trim();
+const num=n=>n.toLocaleString('vi-VN');
+const ids=new Map();
+const books=data.books.sort((a,b)=>a.title.localeCompare(b.title,"vi"));
+for(const b of books){
+ b.search=norm([b.id,...Object.values(b.titles)].join(" "));
+ let k=0;b.starts={};
+ for(const lang of Object.keys(names)){
+  const n=b.counts[lang]||0;
+  if(n)b.starts[lang]=b.pids[k];
+  for(const pid of b.pids.slice(k,k+n))ids.set(pid,b);
+  k+=n;
+ }
+}
+function make(tag,content,klass=""){
+ const node=document.createElement(tag);node.textContent=content;node.className=klass;return node;
+}
+function link(b,id){return data.prefix+b.file+"#"+encodeURIComponent(id)}
+$("total").textContent=num(books.length)+" tác phẩm · "+num(data.visible)+" đoạn";
+let first="";
+function show(){
+ const raw=$("search").value.trim(),q=norm(raw),lang=$("language").value;
+ const exact=ids.get(raw);
+ first="";$("jump").hidden=!exact;
+ $("books").replaceChildren();
+ if(exact){
+  first=link(exact,raw);$("jump").href=first;
+  $("jump").textContent="Mở đúng đoạn trong “"+exact.title+"” →";
+  $("status").textContent="Tìm thấy mã đoạn";
+ }else{
+  const hits=books.filter(b=>(!lang||b.counts[lang])&&q.split(" ").every(word=>b.search.includes(word)));
+  $("status").textContent=hits.length?hits.length+" tác phẩm":"Không tìm thấy tác phẩm hoặc mã đoạn có thể hiển thị.";
+  const frag=document.createDocumentFragment();
+  hits.forEach((b,i)=>{
+   const article=make("article","","card"),h=make("h2",""),a=make("a",b.titles[lang]||b.title);
+   a.href=link(b,b.starts[lang]||b.pids[0]);if(!first)first=a.href;
+   h.append(a);
+   article.append(make("span",num(b.pids.length)+" đoạn","number"),h);
+   const alt=[...new Set(Object.values(b.titles))].filter(t=>t!==a.textContent);
+   if(alt.length)article.append(make("p",alt.join(" · "),"muted"));
+   const buttons=make("div","","actions");
+   for(const code of Object.keys(names))if(b.starts[code]){
+    const l=make("a",names[code]+" · "+num(b.counts[code]),"button");l.href=link(b,b.starts[code]);buttons.append(l);
+   }
+   article.append(buttons);frag.append(article);
+  });
+  $("books").append(frag);
+ }
+ $("go").disabled=!first;
+}
+$("go").onclick=()=>{if(first)location.assign(first)};
+$("language").onchange=$("search").oninput=show;
+$("search").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&first)$("go").click()};
+$("reset").onclick=()=>{$("search").value="";$("language").value="";show();$("search").focus()};
+show();
+</script>
+</body>
+</html>

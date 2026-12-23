@@ -1,0 +1,7 @@
+id,pool,reranker,routing,purpose
+A,frozen40,none,none,unreranked baseline control
+B,frozen40,BGE+Ettin,ettin-if-ascii-else-bge,existing ASCII routing baseline
+C,frozen40,BGE,bge-for-all-pools,single model reranker control
+D,frozen40,BGE+Ettin,ettin-verified-english-else-bge,Ettin only for labeled English query and entirely English pool otherwise BGE including uncertain or mixed
+E,frozen40,Qwen3-Reranker-0.6B,none,open weight reranker candidate
+F,frozen40,jina-reranker-v3.5-mlx,none,licensed private noncommercial use only

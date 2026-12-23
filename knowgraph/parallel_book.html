@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%script%%'; style-src 'sha256-%%style%%'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Đối chiếu · Study Partner</title>
+<style>
+%%common%%
+h1{margin:8px 0 20px;font-size:clamp(1.55rem,2.8vw,2.12rem)}
+.switches{display:flex;flex-wrap:wrap;gap:6px}
+.switches button{padding:7px 12px;font-size:.88rem}
+.switches [aria-pressed=true]{color:var(--green);background:var(--wash);border-color:#94b7a8}
+.switches [disabled]{opacity:1;color:white;background:var(--green)}
+#browse{display:grid;grid-template-columns:1fr 1.7fr 1.2fr 1fr;gap:12px;margin-bottom:6px}
+#browse input,#browse select{height:44px;max-width:100%}
+#browse label{min-width:0}
+#message{font-size:.9rem;color:var(--warn)}
+#message:not(:empty){padding:9px 0}
+#columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(312px,100%),1fr));align-items:start;gap:16px}
+article h2{font-weight:600;letter-spacing:0;font-size:1.22rem}
+article.selected{border-color:#98b7ae}
+article.selected .head{background:#ebf3ed}
+.head{padding:16px 19px;align-items:center;border-bottom:1px solid var(--line);background:#fbfbf7}
+.subtitle{font-size:.88rem;color:var(--dim);line-height:1.5;overflow-wrap:anywhere}
+.block{padding:19px}
+.block+.block{border-top:1px solid var(--line)}
+.passage{white-space:pre-wrap;overflow-wrap:anywhere;font:1.14rem/1.8 Georgia,"Times New Roman",serif;margin:13px 0}
+.passage:lang(zh-Hans){font-size:1.22rem;line-height:1.9}
+.block button{font-size:.86rem;padding:8px 11px}
+details{font-size:.81rem;color:var(--dim);padding:12px 0 0}
+details p{font: .81rem/1.65 ui-monospace,monospace;white-space:pre-wrap;margin:7px 0 0;user-select:all}
+#pager{padding:13px 0}
+#where{font-size:.9rem;color:var(--dim);flex:1}
+#bottom{display:flex;justify-content:space-between;margin-top:15px}
+#return{margin-top:0}
+#return button{margin-right:10px}
+#findings{padding:6px;margin-top:8px;max-height:300px;overflow-y:auto}
+#findings button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;font-size:.9rem;border:0;padding:11px 14px}
+#findings button+button{border-radius:0;border-top:1px solid var(--line)}
+#help{margin-top:15px}
+#help p{font:inherit;user-select:text}
+@media(max-width:960px){
+#browse{grid-template-columns:1fr 1fr}
+#columns{grid-template-columns:1fr}
+#pager{align-items:flex-start}
+}
+@media(max-width:640px){
+#browse{gap:7px}
+#browse label:nth-child(2),#browse label:nth-child(4){grid-column:span 2}
+#browse label:nth-child(3){grid-column:2;grid-row:1}
+#pager{padding-top:8px}
+#where{flex:1 0 100%}
+.block{padding:16px}
+.passage{font-size:1.08rem;line-height:1.74}
+.head{padding:13px 15px}
+h1{margin:6px 0 15px}
+.switches button{font-size:.8rem;padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav><a class="brand" id="library" href="../../index.html">← Thư viện</a><div class="actions"><button id="close" hidden>Đóng để về phiếu chấm</button><small id="offline">Ngoại tuyến</small></div></nav>
+</header>
+<main>
+<aside id="return" hidden>Phiếu vẫn ở thẻ trước. Đóng thẻ này để tiếp tục chấm. <button id="origin">Về đoạn gốc trên phiếu</button></aside>
+<div class="kicker">Đối chiếu văn bản</div>
+<h1 id="book"></h1>
+<section id="browse">
+<label>Bản đọc chính<select id="lang"></select></label>
+<label>Chương hoặc phần<select id="chapter"></select></label>
+<label>Đoạn trong phần<select id="passage"></select></label>
+<label>Tìm trong tác phẩm<input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Từ khóa hoặc mã"></label>
+</section>
+<div id="message" role="status"></div>
+<div id="findings" class="card" hidden></div>
+<div class="timeline" id="pager">
+<span id="where"></span>
+<div class="actions"><button id="prev">← Trước</button><button id="next">Tiếp →</button></div>
+</div>
+<div class="timeline">
+<strong>Ngôn ngữ hiển thị</strong>
+<div class="switches" id="switches"></div>
+</div>
+<aside>Đề xuất và khớp một phần đều do máy ghép, chưa được người đọc xác nhận. Mỗi cột giữ nguyên văn của ấn bản đã lưu.</aside>
+<div id="columns"></div>
+<div id="bottom"><button id="up">↑ Về đầu</button><button id="forward">Đoạn tiếp →</button></div>
+<details id="help"><summary>Cách đọc và kiểm tra nguồn</summary>
+<p>Đổi bản chính bằng nút trong thẻ ngôn ngữ để xem lại các liên kết trực tiếp từ chính đoạn đó. Khi không có đoạn tương ứng, bạn vẫn có thể mở đầu một ấn bản khác để tự tìm. Các đoạn trước và sau đi theo thứ tự của bản đọc chính, bỏ qua những đoạn đang tạm ẩn.</p>
+<p>Mã nhóm chỉ giúp tra cứu. Các đoạn thuộc cùng nhóm có thể liên kết gián tiếp. Tỷ lệ 1:N, N:1 hay N:M cho biết một hoặc nhiều đoạn có thể liên quan ở mỗi bên. Mở thông tin nguồn để lấy mã, ấn bản, vị trí ký tự trong văn bản và mã SHA-256 của tệp.</p>
+</details>
+</main>
+<script type="application/json" id="data">%%data%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {book,rows}=JSON.parse($("data").textContent);
+const names={vi:"Tiếng Việt",en:"Tiếng Anh","zh-Hans":"Tiếng Trung giản thể"};
+const statuses={proposed:"Đề xuất",partial:"Khớp một phần",missing:"Chưa có bản",withheld:"Tạm ẩn",uncertain:"Chưa rõ"};
+const reasons={
+ language_absent:"Chưa có ấn bản này trong thư viện.",
+ target_script:"Đoạn đích đang chờ kiểm tra chữ viết nên tạm ẩn.",
+ source_script:"Đoạn gốc đang chờ kiểm tra chữ viết.",
+ semantic_conflict:"Liên kết đang chờ kiểm tra lại vì nội dung có thể khác nhau.",
+ layout_duplicate:"Bố cục có phần trùng lặp, chưa xác định được đúng vị trí.",
+ weak_evidence:"Chưa đủ bằng chứng để chọn một đoạn tương ứng.",
+ sequence_conflict:"Thứ tự các đoạn chưa khớp giữa hai bản.",
+ repeated_text:"Có nội dung lặp nên chưa xác định được đúng vị trí."
+};
+const normalize=s=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/g,"d");
+const num=n=>n.toLocaleString("vi-VN");
+const make=(tag,value,cls="")=>{const e=document.createElement(tag);e.className=cls;e.textContent=value;return e};
+const btn=(text,fn)=>{const b=make("button",text);b.onclick=fn;return b};
+const byLang=new Map(),byId=new Map(),groups=new Map(),hidden=new Set();
+const all=Object.keys(names);
+const labels=rows.map(r=>normalize(r.text));
+let pos=-1;
+rows.forEach((r,i)=>{
+ if(!byLang.has(r.lang)){byLang.set(r.lang,[]);groups.set(r.lang,new Map());$("lang").add(new Option(names[r.lang],r.lang))}
+ const chapters=groups.get(r.lang);
+ if(!chapters.has(r.chapter))chapters.set(r.chapter,[]);
+ chapters.get(r.chapter).push(i);byLang.get(r.lang).push(i);byId.set(r.id,i);
+});
+$("book").textContent=book.title;document.title=book.title+" · Đối chiếu";
+const pilot=location.search==="?pilot=1";
+const initial=location.hash;
+$("origin").onclick=()=>{location.replace(initial);window.scrollTo(0,0)};
+$("return").hidden=$("close").hidden=!pilot;$("offline").hidden=pilot;
+$("close").onclick=()=>window.close();
+function clearSearch(){
+ $("message").textContent="";$("findings").hidden=true;$("findings").replaceChildren();$("search").value="";
+}
+function go(i){
+ if(!Number.isInteger(i)||!rows[i])return;
+ clearSearch();const pid=encodeURIComponent(rows[i].id);
+ if(location.hash!=="#"+pid)location.replace("#"+pid);
+ display(i);window.scrollTo(0,0);
+}
+function header(lang,status){
+ const h=make("div","","head timeline");
+ h.append(make("h2",names[lang]),make("span",status?statuses[status]:"Bản chính","badge"+(status&&status!=="proposed"?" amber":"")));
+ return h;
+}
+function block(i,relation){
+ const r=rows[i],d=make("div","","block");
+ d.append(make("div",r.title||r.chapter,"subtitle"));
+ const text=make("p",r.text,"passage");text.lang=r.lang;d.append(text);
+ if(i!==pos)d.append(btn("Chọn làm bản chính →",()=>go(i)));
+ const details=make("details","");
+ details.append(make("summary","Nguồn và mã đoạn"));
+ const facts=[
+  "Tác phẩm · "+book.id,"Ấn bản · "+r.edition,"Chương · "+r.chapter,
+  "Mã đoạn · "+r.id,"Ký tự ["+r.start+", "+r.end+")","SHA-256 · "+r.sha,
+  r.group?"Nhóm · "+r.group:"",relation?"Liên kết trực tiếp · "+relation:""
+ ];
+ facts.filter(Boolean).forEach(t=>details.append(make("p",t)));
+ d.append(details);return d;
+}
+function showColumns(){
+ const row=rows[pos];
+ $("columns").replaceChildren();$("switches").replaceChildren();
+ for(const lang of all){
+  const sw=btn(names[lang],()=>{hidden.has(lang)?hidden.delete(lang):hidden.add(lang);showColumns()});
+  sw.disabled=lang===row.lang;sw.setAttribute("aria-pressed",String(sw.disabled||!hidden.has(lang)));
+  $("switches").append(sw);
+ }
+ const primary=make("article","","card selected");primary.append(header(row.lang),block(pos));$("columns").append(primary);
+ for(const code of all){
+  if(code===row.lang||hidden.has(code))continue;
+  const slot=row.slots[code],card=make("article","","card");
+  card.append(header(code,slot.status));
+  if(slot.reason==="anchored_window")card.append(make("p","Gợi ý dựa trên các đoạn lân cận. Hãy kiểm tra ranh giới đoạn.","empty"));
+  for(const [i,relation] of slot.links)card.append(block(i,relation));
+  if(!slot.links.length){
+   const d=make("div","","empty");d.append(make("p",reasons[slot.reason]));
+   if(byLang.has(code)){
+    const other=btn("Đọc từ đầu ấn bản này",()=>go(byLang.get(code)[0]));
+    d.append(document.createElement("br"),other);
+   }
+   card.append(d);
+  }
+  $("columns").append(card);
+ }
+}
+function display(i){
+ const r=rows[i],before=rows[pos];pos=i;hidden.delete(r.lang);
+ const list=byLang.get(r.lang),n=list.indexOf(i);
+ $("lang").value=r.lang;
+ if(!before||r.lang!==before.lang){
+  $("chapter").replaceChildren();
+  for(const [key,indexes] of groups.get(r.lang)){
+   const t=rows[indexes[0]].title;
+   $("chapter").add(new Option((t||key)+" · "+num(indexes.length),key));
+  }
+ }
+ $("chapter").value=r.chapter;
+ const section=groups.get(r.lang).get(r.chapter);
+ if(!before||before.lang!==r.lang||before.chapter!==r.chapter){
+  $("passage").replaceChildren();
+  const options=document.createDocumentFragment();
+  section.forEach((idx,j)=>options.append(new Option("Đoạn "+num(j+1)+" / "+num(section.length),idx)));
+  $("passage").append(options);
+ }
+ $("passage").value=String(i);
+ $("where").textContent=names[r.lang]+" · Đoạn "+num(n+1)+" / "+num(list.length);
+ $("prev").disabled=n===0;$("next").disabled=$("forward").disabled=n===list.length-1;
+ $("prev").onclick=()=>go(list[n-1]);$("next").onclick=$("forward").onclick=()=>go(list[n+1]);
+ showColumns();
+}
+$("lang").onchange=()=>{
+ const code=$("lang").value,slot=rows[pos].slots[code];
+ if(slot?.links.length){go(slot.links[0][0]);return}
+ $("lang").value=rows[pos].lang;
+ if(!slot)return;
+ $("findings").replaceChildren(btn("Đọc từ đầu "+names[code].toLowerCase(),()=>go(byLang.get(code)[0])));
+ $("message").textContent=reasons[slot.reason];$("findings").hidden=false;
+};
+$("chapter").onchange=()=>go(groups.get(rows[pos].lang).get($("chapter").value)[0]);
+$("passage").onchange=()=>go(Number($("passage").value));
+$("up").onclick=()=>window.scrollTo(0,0);
+$("search").oninput=()=>{
+ const raw=$("search").value.trim(),q=normalize(raw);
+ $("findings").replaceChildren();$("findings").hidden=true;$("message").textContent="";
+ if(!raw)return;
+ const indexes=byId.has(raw)?[byId.get(raw)]:labels.flatMap((t,i)=>t.includes(q)?[i]:[]);
+ if(!indexes.length){$("message").textContent="Không tìm thấy đoạn trong tác phẩm này.";return}
+ $("message").textContent=indicesMessage(indexes.length);
+ for(const i of indexes.slice(0,40)){
+  const r=rows[i],b=btn(names[r.lang]+" · "+(r.title||r.chapter)+" — "+r.text.slice(0,95),()=>go(i));
+  $("findings").append(b);
+ }
+ $("findings").hidden=false;
+};
+function indicesMessage(n){return n>40?"Hiển thị 40 trong "+num(n)+" kết quả. Hãy nhập thêm từ khóa.":num(n)+" kết quả"}
+$("search").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("findings").querySelector("button")?.click()};
+function openHash(){
+ let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{id=null}
+ const i=byId.get(id);
+ clearSearch();
+ for(const item of ["browse","columns","pager","switches","bottom"])$(item).hidden=i===undefined;
+ if(i===undefined){
+  $("message").textContent="Không tìm thấy mã đoạn này. Hãy chọn tác phẩm khác trong thư viện.";
+  return;
+ }
+ if(i!==pos)display(i);
+}
+window.onhashchange=openHash;
+if(location.hash)openHash();else display(0);
+</script>
+</body>
+</html>

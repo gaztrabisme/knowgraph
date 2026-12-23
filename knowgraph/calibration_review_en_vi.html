@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%script%%'; style-src 'sha256-%%style%%'; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Đối chiếu Anh – Việt · Study Partner</title>
+<style>
+%%common%%
+nav,main{max-width:1220px}
+main{padding-block:23px 50px}
+nav{min-height:64px}
+.brand{font-size:1.16rem}
+.brand svg{width:26px;height:26px}
+h1{font-size:1.86rem}
+nav button,select,#toolbar button,#nav button{padding:8px 12px;font-size:.89rem;border-radius:9px}
+select{appearance:auto}
+#top,#toolbar,#nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#toolbar{padding:16px 0 12px}
+#toolbar button{border-color:transparent;color:var(--green);background:var(--wash)}
+#toolbar button[aria-pressed=true]{background:var(--green);color:white}
+#position{font-size:.89rem;color:var(--dim)}
+progress{display:block;height:4px;width:100%;border:none;accent-color:var(--green);background:#dcdfd8;border-radius:4px;margin-top:6px}
+progress::-webkit-progress-bar{background:#dcdfd8;border-radius:4px}
+progress::-webkit-progress-value{background:var(--green);border-radius:4px}
+#notice{color:var(--warn);font-size:.88rem;margin:8px auto}
+#notice:empty{display:none}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+article{display:grid;grid-template-rows:subgrid;grid-row:span 6;padding:19px 24px 12px;min-width:0;align-items:start}
+article+article{border-left:1px solid var(--line)}
+article>*{min-width:0}
+#compare.stack{grid-template-columns:100%}
+.stack article{display:block}
+.stack article+article{border:0;border-top:1px solid var(--line)}
+.lang{color:var(--green);font:700 .73rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.09em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.lang::before{content:"";width:19px;height:2px;background:currentColor}
+.work{font-size:1.28rem;letter-spacing:-.012em;margin-top:6px;line-height:1.32}
+.section{font-size:.87rem;color:var(--dim);line-height:1.45;margin:4px 0 12px}
+p{white-space:normal}
+.verse{white-space:pre-line}
+.preview,.target,.context p{font-family:Georgia,"Times New Roman",serif}
+.preview{font-size:1rem;line-height:1.49;color:#63716b}
+.preview.lead{align-self:end}
+.preview.trail{margin-bottom:10px}
+.target{font-size:1.32rem;line-height:1.66;margin:12px 0;align-self:start}
+mark{background:#fff0be;color:#202e27;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px;padding:.08em 0}
+.context{font-size:1.13rem;line-height:1.66;color:#34453f;padding-bottom:4px}
+.context h3{font:600 .82rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dim);border-top:1px solid #e0e3da;padding:9px 0 5px}
+.context p{margin-bottom:13px}
+details summary{font-size:.86rem;padding:10px 0;border-top:1px solid #e0e3da}
+.facts{font-size:.83rem;color:var(--dim);white-space:pre-line;overflow-wrap:anywhere}
+#ask{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 0 12px;flex-wrap:wrap}
+#ask h2{font-size:1.28rem}
+#state{font-size:.88rem;color:var(--green)}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#choices button{text-align:left;padding:14px 16px}
+#choices small{display:block;font-weight:400;margin-top:4px;line-height:1.35}
+#choices button[aria-pressed=true]{background:var(--green);color:white}
+#choices button[aria-pressed=true] small{color:white}
+#nav{margin-top:14px}
+#footer{margin-top:22px;max-width:90ch}
+#footer p{font-size:.93rem;color:var(--dim);margin-bottom:8px}
+#finished{padding:22px;margin-top:14px}
+#finished p{margin:10px 0 18px}
+@media(max-width:760px){
+ nav,main{padding-inline:10px}
+ nav{min-height:50px;padding-block:8px}
+ .actions{gap:6px}
+ main{padding-block:14px 25px}
+ nav button,select,#toolbar button,#nav button{font-size:.83rem;padding:8px}
+ .brand{font-size:1rem;gap:6px}
+ .brand svg{height:20px;width:20px}
+ h1{font-size:1.39rem}
+ #toolbar{padding:10px 0}
+ #top,#toolbar,#nav{gap:6px}
+ #position{font-size:.79rem}
+ #compare{border-radius:12px}
+ article{padding:13px 11px 4px}
+ .lang{font-size:.67rem;gap:6px}
+ .work{font-size:1.06rem;line-height:1.26}
+ .section{margin-bottom:9px;font-size:.77rem}
+ .preview{font-size:.91rem;line-height:1.39}
+ .target{font-size:1.09rem;line-height:1.54;margin:9px 0}
+ .context{font-size:1rem;line-height:1.53}
+ .context h3,details summary,.facts{font-size:.76rem}
+ #ask{margin:14px 0 10px;gap:5px}
+ #ask h2{font-size:1.14rem}
+ #state{font-size:.79rem}
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #choices button{padding:10px;font-size:.94rem}
+ #choices small{font-size:.82rem}
+}
+@media(max-width:390px){
+ nav,main{padding-inline:7px}
+ nav button,select,#toolbar button,#nav button{font-size:.77rem;padding:8px 6px}
+ article{padding-inline:9px}
+ h1{font-size:1.26rem}
+ .work{font-size:1rem}
+ #position{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M2 4Q8 3 12 6Q16 3 22 4V20Q16 19 12 22Q8 19 2 20Z M12 6V22"/></svg>Study Partner</div>
+<div class="actions"><button id="import">Mở tệp</button><input hidden type="file" accept=".json,application/json" id="file"><button class="primary" id="save">Lưu JSON</button></div>
+</nav></header>
+<main>
+<div id="top"><h1>Đối chiếu Anh – Việt</h1><select id="scope" aria-label="Danh sách"><option value="priority">Gợi ý trước</option><option value="all">Tất cả</option></select></div>
+<p id="notice" role="status"></p>
+<section id="task">
+<div id="toolbar">
+<div><div id="position"></div><progress id="progress" aria-label="Số cặp đã xem"></progress></div>
+<div class="actions"><button id="context" aria-controls="compare">Đủ ngữ cảnh</button><button id="layout" aria-controls="compare">Xếp dọc</button></div>
+</div>
+<div id="compare"></div>
+<div id="ask"><h2>Dựa vào ngữ cảnh, hai phần tô vàng có tương ứng với nhau không?</h2><span id="state" role="status"></span></div>
+<div id="choices"></div>
+<div id="nav"><div class="actions"><button id="prev">← Trước</button><button id="next">Tiếp →</button></div><button id="skip">Để sau</button><select id="jump" aria-label="Đi đến cặp"></select></div>
+</section>
+<section id="finished" class="card" hidden><h2>Đã xem hết danh sách này</h2><p id="counts"></p><div class="actions"><button class="primary" id="finish">Lưu JSON</button><button id="again">Xem lại</button><button id="all">Xem tất cả</button></div></section>
+<details id="footer"><summary>Cách đối chiếu và lưu tệp</summary>
+<p>Chỉ xét phần tô vàng trong hai bản gốc. Đọc thêm các đoạn lân cận để hiểu ý. Không chấm văn phong dịch. Cùng chủ đề vẫn có thể khác ý. Bạn có thể bỏ qua bất kỳ cặp nào.</p>
+<p>Chọn “Đủ ngữ cảnh” để xem nguyên đoạn chứa phần tô vàng cùng các đoạn liền kề nếu có. Dấu … ở bản xem nhanh cho biết còn nội dung. Mở “Vị trí nguồn” để kiểm tra ấn bản và vị trí.</p>
+<p>Chọn “Lưu JSON” trước khi đóng trang. Tệp riêng chỉ có mã phiên bản, mã cặp và lựa chọn. Dùng “Mở tệp” trên cùng phiên bản trang để tiếp tục. Trang không tự gửi dữ liệu hay xác nhận kết quả.</p>
+</details>
+</main>
+<script type="application/json" id="data">%%data%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),deck=JSON.parse($("data").textContent);
+const byId=new Map(deck.items.map(x=>[x.id,x]));
+const options=[["F","Trọn ý","Cùng ý và đủ chi tiết chính."],["P","Một phần","Chung ý nhưng có chỗ thêm, thiếu hoặc khác."],["D","Khác ý","Không có ý chính chung."],["U","Chưa rõ","Chưa đủ căn cứ để kết luận."]];
+let list=[],pos=0,full=false,stack=false,dirty=false,answers=new Map();
+const current=()=>list[pos];
+const make=(tag,value="",cls="")=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;return e};
+const chars=t=>Array.from(t);
+function part(s){
+ const t=chars(s.focus.text);
+ return [t.slice(0,s.clip_start).join(""),t.slice(s.clip_start,s.clip_end).join(""),t.slice(s.clip_end).join("")];
+}
+function line(text,cls,s){const p=make("p",text,cls+(s.kind==="verse"?" verse":""));return p}
+function preview(text,lead,s){
+ const limit=matchMedia("(max-width:760px)").matches?44:102;
+ const units=chars(text.trim());
+ let value=units.join("");
+ if(units.length>limit)value=lead?"… "+units.slice(-limit).join("").replace(/^\S+\s/,"").trim():units.slice(0,limit).join("").trim().replace(/\s\S*$/,"")+" …";
+ return line(value,lead?"preview lead":"preview trail",s);
+}
+const range=s=>"["+s.start_offset+", "+s.end_offset+")";
+function sideCard(s){
+ const card=make("article");card.lang=s.lang;
+ const head=make("div");
+ head.append(make("div",s.lang==="en"?"English":"Tiếng Việt","lang"),make("h2",s.title,"work"),make("p",s.section_basis==="chapter"?s.section:"Bài độc lập","section"));
+ const [pre,center,post]=part(s);
+ const target=line("","target",s.focus);target.append(make("mark",center));
+ const around=make("div","","context");around.hidden=!full;
+ for(const [k,label] of [["before","Đoạn trước"],["focus","Đoạn đang xét"],["after","Đoạn sau"]]){
+  const span=s[k];if(!span)continue;
+  const p=line(span.text,k,span);
+  if(k==="focus")p.replaceChildren(pre,make("mark",center),post);
+  const h=make("h3",label);h.lang="vi";around.append(h,p);
+ }
+ const detail=make("details");detail.lang="vi";
+ const values=[s.work_id,s.edition,s.chapter_id,s.unit_id,"Ký tự "+range(s),...["before","focus","after"].filter(k=>s[k]).map(k=>({before:"Trước",focus:"Đang xét",after:"Sau"})[k]+" "+range(s[k])),"SHA-256 · "+s.source_sha256,s.url];
+ if(s.index_url!==s.url)values.push("Mục lục · "+s.index_url);
+ values.push(s.paragraph_basis==="recovered_markdown"?"Đoạn từ bản lưu Markdown":"Đoạn theo trang xuất bản","Bản lưu SHA-256 · "+s.archive_sha256);
+ if(s.omitted_note_markers)values.push("Bản lưu thiếu ký hiệu chú thích trong phần ngữ cảnh.");
+ detail.append(make("summary","Vị trí nguồn"),make("div",values.filter(Boolean).join("\n"),"facts"));
+ const lead=preview(pre.trim()?pre:s.before?.text||"",true,pre.trim()?s.focus:s.before||s.focus);
+ const trail=preview(post.trim()?post:s.after?.text||"",false,post.trim()?s.focus:s.after||s.focus);
+ card.append(head,lead,target,trail,around,detail);
+ return card;
+}
+function present(){
+ $("context").textContent=full?"Thu gọn":"Đủ ngữ cảnh";
+ $("context").setAttribute("aria-pressed",String(full));
+ $("layout").textContent=stack?"Song song":"Xếp dọc";
+ $("layout").setAttribute("aria-pressed",String(stack));
+ $("compare").classList.toggle("stack",stack);
+ $("compare").replaceChildren(...current().sides.map(sideCard));
+}
+function choose(value){
+ if(!current())return;
+ answers.set(current().id,{id:current().id,value});dirty=true;
+ const next=list.findIndex((r,i)=>i>pos&&!answers.has(r.id));
+ const missed=list.findIndex(r=>!answers.has(r.id));
+ pos=next>=0?next:missed>=0?missed:list.length;
+ show();
+}
+function show(){
+ const row=current(),seen=list.filter(r=>answers.has(r.id)),skips=seen.filter(r=>answers.get(r.id).value==="later");
+ $("notice").textContent="";
+ $("save").disabled=$("finish").disabled=!answers.size;
+ $("finished").hidden=!!row;$("task").hidden=!row;
+ $("compare").replaceChildren();$("choices").replaceChildren();
+ window.scrollTo(0,0);
+ if(!row){
+  $("counts").textContent=(seen.length-skips.length)+" cặp đã đối chiếu, "+skips.length+" cặp để sau. Bạn có thể lưu tệp hoặc xem lại.";
+  $("all").hidden=$("scope").value==="all";return;
+ }
+ present();
+ $("position").textContent="Cặp "+(pos+1)+" / "+list.length;
+ $("progress").max=list.length;$("progress").value=seen.length;
+ const v=answers.get(row.id)?.value;
+ $("state").textContent=!v?"":v==="later"?"Để sau":"Đã chọn · "+options.find(o=>o[0]===v)[1];
+ for(const [code,title,sub] of options){
+  const b=make("button");b.append(make("span",title),make("small",sub));
+  b.setAttribute("aria-pressed",String(v===code));b.onclick=()=>choose(code);$("choices").append(b);
+ }
+ $("prev").disabled=pos===0;$("next").disabled=pos===list.length-1;
+ $("jump").replaceChildren(...list.map((r,i)=>new Option("Cặp "+(i+1)+(answers.get(r.id)?.value==="later"?" · Để sau":answers.has(r.id)?" ✓":""),i)));
+ $("jump").value=String(pos);
+}
+function select(reset=false){
+ list=$("scope").value==="priority"?deck.priority.map(id=>byId.get(id)):deck.items;
+ const i=list.findIndex(r=>!answers.has(r.id));
+ pos=reset?0:i<0?list.length:i;show();
+}
+$("scope").options[0].textContent="Gợi ý trước · "+deck.priority.length;
+$("scope").options[1].textContent="Tất cả · "+deck.items.length;
+$("scope").onchange=()=>select(true);
+$("jump").onchange=()=>{pos=+$("jump").value;show()};
+$("prev").onclick=()=>{pos--;show()};
+$("next").onclick=()=>{pos++;show()};
+$("context").onclick=()=>{full=!full;present()};
+$("layout").onclick=()=>{stack=!stack;present()};
+$("skip").onclick=()=>choose("later");
+$("again").onclick=()=>select(true);
+$("all").onclick=()=>{$("scope").value="all";select()};
+function save(){
+ const data={schema:deck.schema,version:deck.version,answers:Array.from(answers.values())};
+ const link=make("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+ link.download="doi-chieu-"+deck.version.slice(0,12)+".json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+ $("notice").textContent="Đã yêu cầu tải tệp riêng. Kiểm tra thư mục tải xuống trước khi đóng trang.";dirty=false;
+}
+$("save").onclick=$("finish").onclick=save;
+$("import").onclick=()=>$("file").click();
+const exact=(x,keys)=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join(",")===keys;
+$("file").onchange=async()=>{
+ const f=$("file").files[0];$("file").value="";if(!f)return;
+ try{
+  if(f.size>65536)throw Error();
+  const raw=(await f.text()).trim(),data=JSON.parse(raw);
+  if(JSON.stringify(data)!==raw||!exact(data,"answers,schema,version")||data.schema!==deck.schema||data.version!==deck.version||!Array.isArray(data.answers)||data.answers.length>deck.items.length)throw Error();
+  const incoming=new Map();
+  for(const a of data.answers){
+   if(!exact(a,"id,value")||!byId.has(a.id)||incoming.has(a.id)||!(a.value==="later"||options.some(q=>q[0]===a.value)))throw Error();
+   incoming.set(a.id,a);
+  }
+  if(answers.size&&!confirm("Thay lựa chọn trên trang bằng nội dung tệp này?"))return;
+  answers=incoming;dirty=false;
+  $("scope").value=Array.from(answers.keys()).some(k=>!deck.priority.includes(k))?"all":"priority";select();
+  $("notice").textContent="Đã mở tệp · "+answers.size+" lựa chọn.";
+ }catch{$("notice").textContent="Không mở được tệp. Chọn tệp đối chiếu từ đúng phiên bản Anh – Việt này."}
+};
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+select();
+</script>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi" translate="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#173f38">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <title>Study Partner</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <div id="frame" hidden>
+      <aside id="sidebar">
+        <div
+          class="sideTop"><div class="brand"><img width="38" height="38" alt="" src="/icon-192.png">Study Partner</div><button class="icon mobile" id="hideSide" data-label="close">×</button></div>
+        <button id="restart"
+          class="primary"><span class="symbol">＋</span><span data-i="newChat"></span></button>
+        <button id="saved"
+          class="nav"><span data-icon="bookmark"></span><span data-i="bookmarks"></span></button>
+        <button id="library"
+          class="nav"><span data-icon="book"></span><span data-i="library"></span><b id="count"></b></button>
+        <button id="reflections"
+          class="nav"><span data-icon="pen"></span><span data-i="reflections"></span></button>
+        <div
+          id="recent"><h2 data-i="recent"></h2><input id="filter" type="search" maxlength="120" data-label="findChat" autocomplete="off"><div id="conversations"></div></div>
+        <button id="settings"
+          class="nav"><span data-icon="settings"></span><span data-i="settings"></span></button>
+        <button id="logout" class="nav"
+          hidden><span data-icon="logout"></span><span data-i="logout"></span></button>
+      </aside>
+      <div id="shade" hidden></div>
+      <main>
+        <header>
+          <div
+            class="group"><button id="menu" data-label="menu" class="icon mobile" data-icon="menu" aria-controls="sidebar" aria-expanded="false"></button>
+   <div class="mode"><button id="talk" data-i="talk"></button><button id="find" data-i="find"></button></div></div>
+          <div class="group"><span class="space"><span data-icon="lock"></span><span id="space"></span></span>
+  <select id="lang" aria-label="Ngôn ngữ · Language"><option value="vi">VI</option><option value="en">EN</option></select>
+  <button class="icon mobile" data-label="newChat" id="add" data-icon="pen"></button></div>
+        </header>
+        <div id="thread" tabindex="-1">
+          <div id="welcome">
+            <svg id="land" viewBox="0 0 400 124" aria-hidden="true">
+              <circle cx="214" cy="44" r="29" fill="#e3ae6d" />
+              <path
+                d="M16 90 Q60 85 93 60 T133 41 Q145 48 152 40 Q180 24 204 58 T254 65 Q277 43 295 61 T367 86Z"
+                fill="#dae6db" />
+              <path
+                d="M5 88 Q54 63 80 70 T113 74 Q147 54 176 63 T213 73 Q251 48 279 46 Q307 48 350 79 L389 89Z"
+                fill="#a4c3b4" />
+              <path d="M15 89 Q62 84 98 77 Q140 54 180 82 Q210 92 268 70 T382 90Z" fill="#538679" />
+              <path d="M48 96h277M124 102h112m20 0h37m-130 7h106m-98 6h29" fill="none" stroke="#9eb9ab"
+                stroke-width="2" stroke-linecap="round" />
+              <path d="M259 25q8 0 10 4q5-7 12-7m1 13q6-2 9 2q3-5 9-6" fill="none" stroke="#315b51"
+                stroke-linecap="round" stroke-width="1.6" />
+            </svg>
+            <h1 id="heading"></h1>
+            <p id="intro"></p>
+            <div id="suggestions"></div>
+          </div>
+          <section id="chat" aria-live="polite" aria-relevant="additions"></section>
+        </div>
+        <div id="dock">
+          <form id="form" autocomplete="off">
+            <div id="notice" role="status"></div>
+            <div id="reply"
+              hidden><span></span><button type="button" id="cancel" class="icon" data-label="cancel">×</button></div>
+            <div class="composer">
+              <textarea id="message" rows="2" maxlength="1500" required spellcheck="false" autocorrect="off"
+                autocomplete="off"></textarea>
+              <div class="composerBar"><div class="group">
+    <button type="button" class="plain" id="options"><span data-icon="sliders"></span><span data-i="filters"></span><b id="activeFilters"></b></button>
+    <select id="work" data-label="scope"><option value="auto" data-i="auto"></option><option value="all" data-i="all"></option><option value="zhuan-falun" data-i="zhuan-falun"></option></select>
+   </div>
+   <button id="send" class="primary" type="submit" data-label="send" disabled data-icon="up"></button></div>
+            </div>
+            <p id="privacy"></p>
+          </form>
+        </div>
+      </main>
+    </div>
+    <section
+      id="locked"><div class="brand"><img width="46" height="46" src="/icon-192.png" alt="">Study Partner</div><p id="lockText" role="status">Đang mở phiên…</p><button id="retry" hidden>Thử lại · Retry</button></section>
+    <dialog id="sheet" aria-labelledby="sheetTitle">
+      <div
+        class="sheetHead"><h2 id="sheetTitle"></h2><button id="dismiss" class="icon" data-label="close">×</button></div>
+      <p id="sheetNotice" role="status"></p>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>

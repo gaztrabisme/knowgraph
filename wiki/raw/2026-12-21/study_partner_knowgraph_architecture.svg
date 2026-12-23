@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 935" width="1420" height="935" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6D28D9"/>
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-4%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1420" height="935" fill="#FAFBFD"/>
+
+  <!-- Header -->
+  <text x="40" y="48" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.3">Local Study Partner &amp; Unified knowgraph Architecture</text>
+  <text x="40" y="72" font-size="13" fill="#475569">100% Local on Apple Silicon (Mac M3) · Goose ACP + Fail-Closed Python Gate + Dual-Channel Clarification + Idle Dream Loop</text>
+
+  <!-- Legend -->
+  <g transform="translate(880, 32)">
+    <rect x="0" y="0" width="490" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <line x1="16" y1="22" x2="44" y2="22" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+    <text x="52" y="26" font-size="11.5" font-weight="600" fill="#334155">Live Path</text>
+
+    <line x1="126" y1="22" x2="154" y2="22" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <text x="162" y="26" font-size="11.5" font-weight="600" fill="#92400E">Gate / Clarify</text>
+
+    <line x1="258" y1="22" x2="286" y2="22" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <text x="294" y="26" font-size="11.5" font-weight="600" fill="#0F766E">Zero-Token Sync</text>
+
+    <line x1="402" y1="22" x2="430" y2="22" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-violet)"/>
+    <text x="438" y="26" font-size="11.5" font-weight="600" fill="#6D28D9">Dream</text>
+  </g>
+
+  <!-- ==================== ROW 1: UI, FASTAPI GATE, GOOSE ==================== -->
+
+  <!-- Box 1A: Local Web UI -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="106" width="380" height="152" rx="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+    <rect x="40" y="106" width="380" height="34" rx="10" fill="#1E3A5F"/>
+    <rect x="40" y="128" width="380" height="12" fill="#1E3A5F"/>
+    <text x="56" y="128" font-size="13.5" font-weight="700" fill="#FFFFFF">Local Web UI (127.0.0.1)</text>
+  </g>
+  <rect x="54" y="150" width="352" height="28" rx="6" fill="#F1F5F9"/>
+  <text x="66" y="168" font-size="11.5" font-weight="600" fill="#1E293B">Chat Stream + Expandable ZH / VI / EN Quote Cards</text>
+  <rect x="54" y="185" width="352" height="28" rx="6" fill="#FEF3C7"/>
+  <text x="66" y="203" font-size="11.5" font-weight="600" fill="#92400E">Collapsed "Open Questions (N)" Inbox (Method 2)</text>
+  <rect x="54" y="220" width="352" height="28" rx="6" fill="#F5F3FF"/>
+  <text x="66" y="238" font-size="11.5" font-weight="600" fill="#5B21B6">Dream Yes/No Diff Banner + Optional Wiki/Graph Panel</text>
+
+  <!-- Box 1B: Python FastAPI ACP Proxy & Gate -->
+  <g filter="url(#card-shadow)">
+    <rect x="485" y="106" width="465" height="152" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <rect x="485" y="106" width="465" height="34" rx="10" fill="#B45309"/>
+    <rect x="485" y="128" width="465" height="12" fill="#B45309"/>
+    <text x="501" y="128" font-size="13.5" font-weight="700" fill="#FFFFFF">Python FastAPI ACP Proxy &amp; Fail-Closed Gate</text>
+  </g>
+  <rect x="499" y="150" width="437" height="28" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+  <text x="511" y="168" font-size="11.5" fill="#78350F"><tspan font-weight="700">Pre-Turn (Method 1):</tspan> Hybrid search open_clarifications → inject post-prefix</text>
+  <rect x="499" y="185" width="437" height="28" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+  <text x="511" y="203" font-size="11.5" fill="#78350F"><tspan font-weight="700">Gate A (Python):</tspan> Mechanical verbatim-quote match vs. DuckDB full text</text>
+  <rect x="499" y="220" width="437" height="28" rx="6" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/>
+  <text x="511" y="238" font-size="11.5" fill="#78350F"><tspan font-weight="700">Gate B (Local d1):</tspan> Non-teaching posture check (≤ 2 retries, fail-closed)</text>
+
+  <!-- Box 1C: Goose Runtime -->
+  <g filter="url(#card-shadow)">
+    <rect x="1015" y="106" width="345" height="152" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+    <rect x="1015" y="106" width="345" height="34" rx="10" fill="#334155"/>
+    <rect x="1015" y="128" width="345" height="12" fill="#334155"/>
+    <text x="1031" y="128" font-size="13.5" font-weight="700" fill="#FFFFFF">Goose Runtime (goose serve · Rust)</text>
+  </g>
+  <text x="1031" y="166" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">Static Core Prompt</tspan> (token 0, byte-identical)</text>
+  <text x="1031" y="191" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">MOIM Live-Reload:</tspan> partner-memory.md</text>
+  <text x="1031" y="216" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">≤ 6 MCP Tools</tspan> (developer &amp; memory OFF)</text>
+  <text x="1031" y="241" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">TOOL_PAIR_SUMMARIZATION=OFF</tspan></text>
+
+  <!-- ==================== ROW 2: oMLX & UNIFIED KNOWGRAPH ==================== -->
+
+  <!-- Box 2A: Local oMLX Server -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="330" width="380" height="196" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+    <rect x="40" y="330" width="380" height="34" rx="10" fill="#1D4ED8"/>
+    <rect x="40" y="352" width="380" height="12" fill="#1D4ED8"/>
+    <text x="56" y="352" font-size="13.5" font-weight="700" fill="#FFFFFF">Local oMLX Server (Mac M3 Apple Silicon)</text>
+  </g>
+  <rect x="54" y="375" width="352" height="44" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="66" y="393" font-size="11.5" font-weight="700" fill="#1E3A8A">Debrief &amp; Dream LLMs: Qwen4 + NemoChonk</text>
+  <text x="66" y="410" font-size="11" fill="#475569">Hot RAM + Cold SSD Tiered KV Cache · Tool trimming</text>
+
+  <rect x="54" y="426" width="352" height="44" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="66" y="444" font-size="11.5" font-weight="700" fill="#92400E">POST /v1/systemone: LiquidAI d1-omni-600M / d1-3B</text>
+  <text x="66" y="461" font-size="11" fill="#475569">Single-pass calibrated scores · 0 output tokens</text>
+
+  <rect x="54" y="477" width="352" height="38" rx="6" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="66" y="494" font-size="11.5" font-weight="700" fill="#0F766E">Embed &amp; Rerank: EmbeddingGemma 2 (bf16) + BGE/Ettin</text>
+  <text x="66" y="509" font-size="10.5" fill="#475569">Apache 2.0 (768d/256d MRL) · Optional Jina v5 fallback</text>
+
+  <!-- Box 2B: Unified knowgraph MCP Server -->
+  <g filter="url(#card-shadow)">
+    <rect x="485" y="330" width="875" height="196" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+    <rect x="485" y="330" width="875" height="34" rx="10" fill="#0F766E"/>
+    <rect x="485" y="352" width="875" height="12" fill="#0F766E"/>
+    <text x="501" y="352" font-size="13.5" font-weight="700" fill="#FFFFFF">Unified knowgraph MCP Server (Reusable Core + Swappable Domain Packs)</text>
+  </g>
+  <!-- Tool strip -->
+  <rect x="501" y="374" width="843" height="28" rx="6" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="515" y="392" font-size="11.5" font-weight="700" fill="#115E59">MCP Tools (≤ 6):  search (check_answerable)  ·  read_chunk  ·  get_chapter  ·  subgraph_around  ·  evidence_for  ·  find_gaps</text>
+
+  <!-- Sub-box 2B-1: Qdrant -->
+  <rect x="501" y="412" width="266" height="102" rx="7" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="514" y="432" font-size="12" font-weight="700" fill="#0F766E">Embedded Qdrant (Hybrid)</text>
+  <text x="514" y="452" font-size="11" fill="#334155">• layer="primary_corpus" (ZH/VI/EN)</text>
+  <text x="514" y="471" font-size="11" fill="#334155">• layer="personal_wiki" (isolated)</text>
+  <text x="514" y="490" font-size="11" fill="#334155">• open_clarifications vector index</text>
+  <text x="514" y="506" font-size="10.5" fill="#64748B">Scoped by collection + aligned_group_id</text>
+
+  <!-- Sub-box 2B-2: DuckDB -->
+  <rect x="783" y="412" width="290" height="102" rx="7" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="796" y="432" font-size="12" font-weight="700" fill="#0F766E">DuckDB (Two-Layer SKOS Graph)</text>
+  <text x="796" y="452" font-size="11" fill="#334155">• L1 Immutable: passages, SKOS concepts</text>
+  <text x="796" y="471" font-size="11" fill="#334155">• L2 Bi-Temporal: understanding_states</text>
+  <text x="796" y="490" font-size="11" fill="#334155">• Shared Contract: open_clarifications</text>
+  <text x="796" y="506" font-size="10.5" fill="#64748B">AI_INFERRED vs CERTIFIED · No silent merge</text>
+
+  <!-- Sub-box 2B-3: Domain Packs -->
+  <rect x="1089" y="412" width="255" height="102" rx="7" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="1102" y="432" font-size="12" font-weight="700" fill="#0F766E">Domain Packs (Reusable)</text>
+  <text x="1102" y="452" font-size="11" fill="#334155">• study_partner (Non-Teaching Gate)</text>
+  <text x="1102" y="471" font-size="11" fill="#334155">• litgraph_papers (Adversarial Critic)</text>
+  <text x="1102" y="490" font-size="11" fill="#334155">• eng_books (320 tech books + code)</text>
+  <text x="1102" y="506" font-size="10.5" fill="#64748B">Swappable ontology, prompts &amp; gates</text>
+
+  <!-- ==================== ROW 3: RAW/SESSIONS, WIKI, DREAM ==================== -->
+
+  <!-- Box 3A: Raw & Sessions -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="592" width="380" height="176" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+    <rect x="40" y="592" width="380" height="34" rx="10" fill="#475569"/>
+    <rect x="40" y="614" width="380" height="12" fill="#475569"/>
+    <text x="56" y="614" font-size="13.5" font-weight="700" fill="#FFFFFF">Immutable Corpus &amp; Debrief Logs</text>
+  </g>
+  <rect x="54" y="638" width="352" height="54" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="66" y="657" font-size="11.5" font-weight="700" fill="#1E293B">raw/ (Read-Only Primary Texts)</text>
+  <text x="66" y="676" font-size="11" fill="#475569">Zhuan Falun + crawled supporting texts (ZH / VI / EN)</text>
+
+  <rect x="54" y="702" width="352" height="54" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="66" y="721" font-size="11.5" font-weight="700" fill="#1E293B">sessions/YYYY-MM-DD-HHMM.md</text>
+  <text x="66" y="740" font-size="11" fill="#475569">Append-only raw debrief transcripts &amp; gate retry logs</text>
+
+  <!-- Box 3B: Git-Backed LLM Wiki & Harness -->
+  <g filter="url(#card-shadow)">
+    <rect x="485" y="592" width="420" height="176" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+    <rect x="485" y="592" width="420" height="34" rx="10" fill="#0F766E"/>
+    <rect x="485" y="614" width="420" height="12" fill="#0F766E"/>
+    <text x="501" y="614" font-size="13.5" font-weight="700" fill="#FFFFFF">Git-Backed LLM Wiki &amp; Harness State</text>
+  </g>
+  <text x="501" y="652" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">wiki/INDEX.md + wiki/concepts/&lt;slug&gt;.md</tspan></text>
+  <text x="513" y="670" font-size="10.5" fill="#475569">Canonical ZH anchor + chronological Evolution Log</text>
+  <text x="501" y="698" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">harness/partner-memory.md</tspan> (&lt; 150 lines)</text>
+  <text x="513" y="716" font-size="10.5" fill="#475569">Pronouns/name, debrief style, 1-line micro-skills</text>
+  <text x="501" y="744" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">harness/prompts/ + harness/skills/</tspan> (2–3 max)</text>
+
+  <!-- Box 3C: Idle Dream Job -->
+  <g filter="url(#card-shadow)">
+    <rect x="965" y="592" width="395" height="176" rx="10" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
+    <rect x="965" y="592" width="395" height="34" rx="10" fill="#6D28D9"/>
+    <rect x="965" y="614" width="395" height="12" fill="#6D28D9"/>
+    <text x="981" y="614" font-size="13.5" font-weight="700" fill="#FFFFFF">Idle "Dream" Job (macOS launchd · Git Branch)</text>
+  </g>
+  <text x="981" y="652" font-size="11.5" fill="#2E1065">• Runs <tspan font-weight="700">goose run --recipe dream.yaml</tspan> on <tspan font-weight="700">dream/YYYY-MM-DD</tspan></text>
+  <text x="981" y="680" font-size="11.5" fill="#2E1065">• <tspan font-weight="700">Speed 1 (Auto-Merge):</tspan> Verified wiki/, DuckDB, inbox retract</text>
+  <text x="981" y="708" font-size="11.5" fill="#2E1065">• <tspan font-weight="700">Speed 2 (Yes/No Diff):</tspan> partner-memory, prompts, SKILL.md</text>
+  <text x="981" y="736" font-size="11.5" fill="#2E1065">• Mines gate retries → ≥ 3-session micro-skills &amp; new leads</text>
+  <text x="981" y="756" font-size="10.5" fill="#6D28D9">Never mutates main in place · Verified by offline pytest</text>
+
+  <!-- ==================== CONNECTORS & LABELS ==================== -->
+
+  <!-- UI <-> FastAPI Proxy -->
+  <line x1="420" y1="182" x2="485" y2="182" stroke="#334155" stroke-width="2" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <text x="452" y="172" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">SSE/WS</text>
+
+  <!-- FastAPI Proxy <-> Goose -->
+  <line x1="950" y1="182" x2="1015" y2="182" stroke="#334155" stroke-width="2" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <text x="982" y="172" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">ACP</text>
+
+  <!-- FastAPI Proxy -> oMLX (Gate B /v1/systemone) -->
+  <polyline points="545,258 545,302 150,302 150,330" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="172" y="292" width="186" height="19" rx="4" fill="#FFFBEB"/>
+  <text x="265" y="305" font-size="10.5" font-weight="600" fill="#92400E" text-anchor="middle">Gate B &amp; routing (/v1/systemone)</text>
+
+  <!-- Goose -> oMLX (Primary Qwen4/NemoChonk inference) -->
+  <polyline points="1065,258 1065,280 390,280 390,330" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <rect x="650" y="269" width="170" height="19" rx="4" fill="#FAFBFD"/>
+  <text x="735" y="282" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">OpenAI API (Qwen4 / KV cache)</text>
+
+  <!-- FastAPI Proxy -> knowgraph (Gate A + Method 1 clarification lookup) -->
+  <line x1="635" y1="258" x2="635" y2="330" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <rect x="557" y="295" width="156" height="19" rx="4" fill="#FFFBEB"/>
+  <text x="635" y="308" font-size="10" font-weight="600" fill="#92400E" text-anchor="middle">Gate A + Method 1 lookup</text>
+
+  <!-- Goose <-> knowgraph MCP -->
+  <line x1="1205" y1="258" x2="1205" y2="330" stroke="#334155" stroke-width="2" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <rect x="1214" y="286" width="110" height="19" rx="4" fill="#FAFBFD"/>
+  <text x="1218" y="299" font-size="10.5" font-weight="600" fill="#334155">MCP (≤ 6 tools)</text>
+
+  <!-- raw/ -> knowgraph (One-time ingest) -->
+  <polyline points="230,592 230,560 580,560 580,526" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect x="285" y="548" width="155" height="19" rx="4" fill="#FAFBFD"/>
+  <text x="362" y="561" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle">One-time ingest (ZH/VI/EN)</text>
+
+  <!-- wiki/ -> knowgraph (Zero-token sync.py) -->
+  <line x1="720" y1="592" x2="720" y2="526" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect x="728" y="550" width="136" height="19" rx="4" fill="#FAFBFD"/>
+  <text x="732" y="563" font-size="10.5" font-weight="600" fill="#0F766E">Zero-token sync.py</text>
+
+  <!-- sessions/ -> Dream (Reads new sessions along bottom lane) -->
+  <polyline points="230,768 230,796 1165,796 1165,768" fill="none" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-violet)"/>
+  <rect x="595" y="785" width="215" height="19" rx="4" fill="#FAFBFD"/>
+  <text x="702" y="798" font-size="10.5" font-weight="600" fill="#6D28D9" text-anchor="middle">Reads new sessions/*.md on idle</text>
+
+  <!-- Dream -> wiki/ & harness/ -->
+  <line x1="965" y1="680" x2="905" y2="680" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-violet)"/>
+  <text x="935" y="670" font-size="10" font-weight="600" fill="#6D28D9" text-anchor="middle">Branch</text>
+
+  <!-- harness/partner-memory.md -> Goose (MOIM live-reload via right gutter, routed cleanly above Dream label) -->
+  <polyline points="905,610 935,610 935,544 1388,544 1388,182 1360,182" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-teal)"/>
+  <text x="1404" y="390" font-size="10.5" font-weight="600" fill="#0F766E" text-anchor="middle" transform="rotate(-90 1404 390)">MOIM live-reload (partner-memory.md)</text>
+
+  <!-- Dream <-> knowgraph (Gap refresh & inbox retract, label placed cleanly below MOIM line) -->
+  <line x1="1165" y1="592" x2="1165" y2="526" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5,3" marker-start="url(#arrow-violet)" marker-end="url(#arrow-violet)"/>
+  <rect x="1174" y="560" width="175" height="19" rx="4" fill="#FAFBFD"/>
+  <text x="1178" y="573" font-size="10.5" font-weight="600" fill="#6D28D9">Gap refresh &amp; inbox retract</text>
+
+  <!-- ==================== FOOTER GUARANTEES ==================== -->
+  <rect x="40" y="828" width="1320" height="82" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="62" y="852" font-size="12" font-weight="700" fill="#0F172A">1. Fail-Closed Grounding</text>
+  <text x="62" y="871" font-size="11" fill="#475569">Gate A verifies quotes mechanically vs. DuckDB;</text>
+  <text x="62" y="888" font-size="11" fill="#475569">Gate B checks non-teaching posture via local d1.</text>
+
+  <line x1="478" y1="842" x2="478" y2="896" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="500" y="852" font-size="12" font-weight="700" fill="#0F172A">2. Mac M3 KV-Cache Efficiency</text>
+  <text x="500" y="871" font-size="11" fill="#475569">Static token-0 prefix + ≤ 6 tools + summarization OFF</text>
+  <text x="500" y="888" font-size="11" fill="#475569">keeps oMLX Hot RAM / Cold SSD turn-2+ TTFT &lt; 5s.</text>
+
+  <line x1="918" y1="842" x2="918" y2="896" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="940" y="852" font-size="12" font-weight="700" fill="#0F172A">3. Closed-Loop Co-Study &amp; Reusability</text>
+  <text x="940" y="871" font-size="11" fill="#475569">find_gaps → open_clarifications → Method 1/2 →</text>
+  <text x="940" y="888" font-size="11" fill="#475569">CERTIFIED DuckDB edge. Core reusable via Domain Packs.</text>
+</svg>

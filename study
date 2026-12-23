@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+umask 077
+case "${1:-web}" in
+  web|cli) mode=${1:-web} ;;
+  *) echo "Usage: ./study [web|cli] [options]" >&2; exit 2 ;;
+esac
+if [ "$#" -gt 0 ]; then shift; fi
+project=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
+private="$HOME/Documents/Study/knowgraph-data"
+if [ -L "$private" ] || [ -L "$private/tmp" ]; then
+  echo "Unsafe private location" >&2
+  exit 1
+fi
+mkdir -p "$private/tmp"
+cd "$project"
+exec /usr/bin/env -i HOME="$HOME" PATH=/usr/bin:/bin \
+  TMPDIR="$private/tmp" KNOWGRAPH_HOME="$private" \
+  PYTHONPATH="$project/.venv/site-packages" PYTHONUTF8=1 \
+  HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 \
+  "$project/../knowledge-base/.venv/bin/python" -B -s -m "knowgraph.$mode" "$@"

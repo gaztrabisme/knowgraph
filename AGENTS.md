@@ -1,0 +1,11 @@
+# Working in knowgraph
+
+Owner • Project maintainer · Last reviewed 2026-12-22
+
+Follow the owner's user-level instructions. Start with the [project index](wiki/index.md) and [resume point](wiki/active-work.md). Read [decisions](wiki/decisions.md) before changing direction.
+
+- Use the installed checkpoint skill at `~/.codex/skills/checkpoint/SKILL.md` and the wiki protocol at `~/Documents/Work/tools/agent-workflow/config/claude/wiki-protocol.md`. Record state changes as they happen. Keep the index, decisions and assumptions current. Append dated events with `wiki log ./wiki <kind> "<event>"` and finish with `wiki lint ./wiki --strict`.
+- Orchestrate engineering by default. Define scope, acceptance checks and separate write paths. Check the promoted subagent MCP with `list` before each dispatch. Follow the [provider and privacy guide](wiki/lanes.md) to select an available worker by capability, data access, capacity and authorized cost. Run independent work in parallel and verify results separately. Assigned workers complete their own brief without further delegation.
+- Discover worktrees with `git worktree list`. Give each MCP assignment an explicit absolute linked checkout. Reserve the main checkout for host integration. Inspect `git status --short --untracked-files=all` and `git ls-files` in each worker tree before reuse. An orphan worktree has a separate index. Protect unfinished work and stage only authorized inputs.
+- Keep private study data and host settings local. Give BPPC and remote workers code and synthetic fixtures only. Claude Sonnet 5.6 on Claude Max requires explicit `claude-sonnet` selection. Keep DeepSeek within the owner's authorized budget. Set `fallback="none"` and reassess any failure before retrying. Preserve all guards and prefer verified Unbound review for security-sensitive changes.
+- When MCP cannot cover a task, use a suitable native Codex worker within the same data permissions. Ask before the coordinator takes over implementation if no worker qualifies. Check the delivered files and rerun acceptance checks in main. Keep credentials and runtime state out of all handoffs and project memory. Treat [source snapshots](wiki/sources.md) as immutable evidence. Commit only with owner authorization.
